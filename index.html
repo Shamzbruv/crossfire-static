@@ -129,6 +129,23 @@
 
 
 <style>html,body{height:100%}body{min-height:100vh}</style>
+
+<style id="about-navigation-fix">
+  #aboutMenu .menu-panel {
+    top: 100%;
+    margin-top: 0;
+    z-index: 9999;
+    pointer-events: auto;
+  }
+  #aboutMenu .menu-panel a {
+    position: relative;
+    z-index: 10000;
+    pointer-events: auto;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  #aboutMenu::after { pointer-events: none; }
+</style>
 </head>
 <body class="bg-gray-50">
 <!-- moved from file top (before <html>): -->
@@ -211,8 +228,8 @@
           <div class="menu-wrap" id="aboutMenu">
             <button class="nav-link flex items-center gap-1 focus-ring" aria-haspopup="true" aria-expanded="false">About <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
             <ul class="menu-panel">
-            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="get_to_know_us.html">Get to Know Us</a></li>
-              <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="declaration_of_faith.html">Declaration of Faith</a></li>
+            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/get_to_know_us.html" data-page-link="get-to-know-us">Get to Know Us</a></li>
+              <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/declaration_of_faith.html" data-page-link="declaration-of-faith">Declaration of Faith</a></li>
               <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#about">Who We Are</a></li>
               <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#ministries">Ministries</a></li>
               <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#staff">Pastoral Staff</a></li>
@@ -250,8 +267,8 @@
     <div id="mobileNav" class="md:hidden max-h-0 overflow-hidden transition-all duration-500 bg-white border-t">
       <div class="px-4 py-3 grid grid-cols-2 gap-2 text-[color:var(--color-primary)] font-semibold">
         <a href="#home" class="py-2">Home</a>
-        <a href="#about" class="py-2">About</a>
-        <a href="declaration_of_faith.html" class="py-2">Declaration of Faith</a>
+        <a href="/get_to_know_us.html" data-page-link="get-to-know-us" class="py-2">Get to Know Us</a>
+        <a href="/declaration_of_faith.html" data-page-link="declaration-of-faith" class="py-2">Declaration of Faith</a>
         <a href="#sermons" class="py-2">Sermons</a>
         <a href="#events" class="py-2">Events</a>
         <a href="#staff" class="py-2">Staff</a>
@@ -1164,7 +1181,7 @@
           <li><strong>Spirit‑Empowered Life:</strong> The Holy Spirit equips the church with gifts for ministry.</li>
           <li><strong>Second Coming:</strong> Jesus will return; we live in hope and readiness.</li>
         </ul>
-        <p class="text-sm text-slate-500">For the full statement, see our <a href="declaration_of_faith.html" class="text-blue-700 hover:underline">complete Declaration of Faith</a>.</p>
+        <p class="text-sm text-slate-500">For the full statement, see our <a href="/declaration_of_faith.html" data-page-link="declaration-of-faith" class="text-blue-700 hover:underline">complete Declaration of Faith</a>.</p>
       </div>
     </div>
   </section>
@@ -1346,5 +1363,18 @@
 </script>
 
 
+
+<script id="about-navigation-handler">
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('#aboutMenu a[data-page-link], #mobileNav a[data-page-link]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.location.assign(link.href);
+      });
+    });
+  });
+</script>
 </body>
 </html>

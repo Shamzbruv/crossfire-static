@@ -2,9 +2,10 @@
 /**
  * Crossfire Static theme helpers.
  *
- * WordPress normally sends unknown paths through the active theme. This hook
- * detects requests for HTML files that are present in this theme and serves
- * the requested file before WordPress can fall back to the homepage.
+ * The site is a classic WordPress theme whose page bodies live in root-level
+ * HTML files. WordPress.com may otherwise resolve those URLs to the front page,
+ * so intercept explicit .html requests before template selection or canonical
+ * redirects occur.
  */
 
 if (!defined('ABSPATH')) {
@@ -12,7 +13,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Serve a requested static HTML document from the active theme directory.
+ * Serve a safe root-level HTML file from this exact theme directory.
  */
 function crossfire_serve_static_html_page() {
     $request_uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '/';
@@ -22,36 +23,57 @@ function crossfire_serve_static_html_page() {
         return;
     }
 
-    $relative_path = ltrim(rawurldecode($request_path), '/');
+    $decoded_path = rawurldecode($request_path);
+    $filename = basename($decoded_path);
 
-    // Only intercept explicit .html page requests.
-    if ($relative_path === '' || strtolower(substr($relative_path, -5)) !== '.html') {
+    // A deployment check that proves whether the live site is running this build.
+    if (isset($_GET['crossfire_route_check'])) {
+        status_header(200);
+        nocache_headers();
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo 'crossfire-static-router-v4';
+        exit;
+    }
+
+    // Only allow simple root-level HTML filenames such as gallery.html.
+    if (!preg_match('/^[A-Za-z0-9_-]+\.html$/', $filename)) {
         return;
     }
 
-    // Reject traversal and malformed paths.
-    if (strpos($relative_path, '..') !== false || strpos($relative_path, "\0") !== false) {
+    // Do not reinterpret a nested path as a root file.
+    if (trim($decoded_path, '/') !== $filename) {
         return;
     }
 
-    $theme_root = realpath(get_stylesheet_directory());
-    $requested_file = realpath(get_stylesheet_directory() . DIRECTORY_SEPARATOR . $relative_path);
-
-    if ($theme_root === false || $requested_file === false || !is_file($requested_file)) {
-        return;
-    }
-
-    $theme_prefix = $theme_root . DIRECTORY_SEPARATOR;
-    if (strpos($requested_file, $theme_prefix) !== 0) {
+    $requested_file = __DIR__ . DIRECTORY_SEPARATOR . $filename;
+    if (!is_file($requested_file)) {
         return;
     }
 
     status_header(200);
     nocache_headers();
     header('Content-Type: text/html; charset=UTF-8');
+    header('X-Crossfire-Static-Route: functions-v4');
     readfile($requested_file);
     exit;
 }
 
-// Run before WordPress canonical redirects and normal template selection.
+// parse_request runs before canonical redirects and normal template selection.
+add_action('parse_request', 'crossfire_serve_static_html_page', 0);
+// Keep a second interception point for hosting configurations that skip the first.
 add_action('template_redirect', 'crossfire_serve_static_html_page', 0);
+
+/**
+ * Prevent WordPress from canonicalizing explicit static HTML URLs elsewhere.
+ */
+function crossfire_disable_html_canonical_redirect($redirect_url, $requested_url) {
+    $request_uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '';
+    $request_path = wp_parse_url($request_uri, PHP_URL_PATH);
+
+    if (is_string($request_path) && preg_match('/\/[A-Za-z0-9_-]+\.html$/', $request_path)) {
+        return false;
+    }
+
+    return $redirect_url;
+}
+add_filter('redirect_canonical', 'crossfire_disable_html_canonical_redirect', 10, 2);

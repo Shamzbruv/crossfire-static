@@ -1,0 +1,24 @@
+name: Publish Website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  Publish-Website:
+    name: Publish-Website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Upload WordPress.com deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wpcom
+          path: |
+            .
+            !.git*
+          retention-days: 1

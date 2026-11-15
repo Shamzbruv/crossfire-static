@@ -36,7 +36,7 @@ function crossfire_serve_static_html_page() {
     }
 
     // Only allow simple root-level HTML filenames such as gallery.html.
-    if (!preg_match('/^[A-Za-z0-9_-]+\.html$/', $filename)) {
+    if (!preg_match('/^(?:[A-Za-z0-9_-]+|donate\.integrated)\.html$/', $filename)) {
         return;
     }
 
@@ -70,7 +70,7 @@ function crossfire_disable_html_canonical_redirect($redirect_url, $requested_url
     $request_uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '';
     $request_path = wp_parse_url($request_uri, PHP_URL_PATH);
 
-    if (is_string($request_path) && preg_match('/\/[A-Za-z0-9_-]+\.html$/', $request_path)) {
+    if (is_string($request_path) && preg_match('/\/(?:[A-Za-z0-9_-]+|donate\.integrated)\.html$/', $request_path)) {
         return false;
     }
 

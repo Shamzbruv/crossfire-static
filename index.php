@@ -24,7 +24,7 @@ if (isset($_GET['crossfire_route_check'])) {
 // Serve any safe root-level HTML page that actually exists in this theme.
 if (
     trim($request_path, '/') === $filename
-    && preg_match('/^[A-Za-z0-9_-]+\.html$/', $filename)
+    && preg_match('/^(?:[A-Za-z0-9_-]+|donate\.integrated)\.html$/', $filename)
     && $filename !== 'index.html'
 ) {
     $requested_file = __DIR__ . DIRECTORY_SEPARATOR . $filename;

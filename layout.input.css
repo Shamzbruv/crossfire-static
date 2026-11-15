@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-offset: 72px;
+}
+
+section[id],
+main[id] {
+  scroll-margin-top: var(--header-offset);
+}
+
+.site-header-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+  min-height: 64px;
+}
+
+.site-brand img {
+  flex-shrink: 0;
+}
+
+.site-desktop-nav,
+.site-header-actions {
+  display: none;
+}
+
+.site-menu-button {
+  width: 44px;
+  height: 44px;
+}
+
+.site-mobile-nav {
+  max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+}
+
+.site-mobile-nav a {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-offset: 120px;
+  }
+
+  .site-desktop-nav {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    padding-bottom: 4px;
+  }
+
+  .site-header-actions {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    padding: 10px 0;
+  }
+
+  .site-menu-button,
+  .site-mobile-nav {
+    display: none;
+  }
+}

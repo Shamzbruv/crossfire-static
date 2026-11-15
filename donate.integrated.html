@@ -7,7 +7,7 @@
   <link href="https://crossfireworshipcenter.org/wp-content/uploads/2023/04/Church-Of-God-Logo-58x63.png" rel="icon" type="image/png"/>
   
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/wp-content/themes/crossfire-static/layout.css">
   
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -138,40 +138,38 @@
 <body class="bg-gray-50 text-[color:var(--color-primary)]">
   <!-- Header / Nav -->
   <header id="siteHeader" class="sticky top-0 z-40 bg-white/90 backdrop-blur">
-    <div class="container mx-auto px-4" style="height:72px">
-      <div class="h-full flex items-center gap-6">
-        <a href="index.html" class="flex items-center gap-3 shrink-0">
-          <img loading="lazy" width="48" height="52" src="https://crossfireworshipcenter.org/wp-content/uploads/2023/04/Church-Of-God-Logo-58x63.png" alt="CWC Logo" class="h-8 w-auto">
-          <span class="font-extrabold text-[color:var(--color-primary)] text-lg leading-tight hidden sm:block">Crossfire<br/>Worship<br/>Center</span>
-        </a>
+    <div class="site-header-inner container mx-auto px-4">
+      <a href="index.html" class="site-brand flex items-center gap-3">
+        <img loading="lazy" width="48" height="52" src="https://crossfireworshipcenter.org/wp-content/uploads/2023/04/Church-Of-God-Logo-58x63.png" alt="CWC Logo" class="h-8 w-auto">
+        <span class="font-extrabold text-[color:var(--color-primary)] text-sm sm:text-lg leading-tight">Crossfire Worship Center</span>
+      </a>
 
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-1 font-semibold text-[color:var(--color-primary)]">
-          <a class="nav-link" href="index.html#home">Home</a>
-          <a class="nav-link" href="index.html#about">About</a>
-          <a class="nav-link" href="index.html#sermons">Sermons</a>
-          <a class="nav-link" href="index.html#events">Events</a>
-          <a class="nav-link" href="index.html#visitor">Visitor Info</a>
-          <a class="nav-link" href="index.html#resources">Resources</a>
-        </nav>
+      <!-- Desktop Nav -->
+      <nav class="site-desktop-nav items-center gap-1 font-semibold text-[color:var(--color-primary)]">
+        <a class="nav-link" href="index.html#home">Home</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link" href="index.html#sermons">Sermons</a>
+        <a class="nav-link" href="index.html#events">Events</a>
+        <a class="nav-link" href="index.html#visitor">Visitor Info</a>
+        <a class="nav-link" href="index.html#resources">Resources</a>
+      </nav>
 
-        <div class="hidden md:flex items-center gap-2 ml-auto">
-          <form id="siteSearch" role="search" aria-label="Site search" class="flex items-center gap-2">
-            <label class="sr-only" for="q">Search</label>
-            <input id="q" name="q" type="search" placeholder="Search site..." class="search-input w-56">
-            <button class="btn-outline text-sm" type="submit">Search</button>
-          </form>
-          <a class="btn-primary" href="#"><i class="fa-solid fa-heart"></i><span>Give</span></a>
-          <a class="btn-outline text-sm" href="Members/members.html">Members</a>
-        </div>
-
-        <!-- Mobile menu button -->
-        <button id="menuBtn" class="md:hidden text-2xl text-[color:var(--color-primary)] ml-auto" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars"></i></button>
+      <div class="site-header-actions items-center gap-2">
+        <form id="siteSearch" role="search" aria-label="Site search" class="flex items-center gap-2">
+          <label class="sr-only" for="q">Search</label>
+          <input id="q" name="q" type="search" placeholder="Search site..." class="search-input w-48">
+          <button class="btn-outline text-sm" type="submit">Search</button>
+        </form>
+        <a class="btn-primary" href="#giving"><i class="fa-solid fa-heart"></i><span>Give</span></a>
+        <a class="btn-outline text-sm" href="Members/members.html">Members</a>
       </div>
+
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="site-menu-button text-2xl text-[color:var(--color-primary)]" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     </div>
 
     <!-- Mobile nav -->
-    <div id="mobileNav" class="md:hidden max-h-0 overflow-hidden transition-all duration-500 bg-white border-t">
+    <div id="mobileNav" class="site-mobile-nav bg-white border-t" hidden>
       <div class="px-4 py-3 grid grid-cols-2 gap-2 text-[color:var(--color-primary)] font-semibold">
         <a href="index.html#home" class="py-2">Home</a>
         <a href="index.html#about" class="py-2">About</a>
@@ -199,7 +197,7 @@
   </section>
 
   <!-- Main Content -->
-  <main id="giving" class="scroll-mt-20 max-w-5xl mx-auto px-4 py-12">
+  <main id="giving" class="max-w-5xl mx-auto px-4 py-12">
     <section class="bg-white rounded-3xl shadow-xl ring-1 ring-black/5 p-6 md:p-8 mb-12">
       <div class="text-center mb-8">
         <h2 class="text-3xl font-extrabold text-[color:var(--color-primary)] mb-4">Choose a Giving Option</h2>
@@ -335,11 +333,20 @@
     // Mobile menu toggle
     const menuBtn = document.getElementById('menuBtn');
     const mobileNav = document.getElementById('mobileNav');
-    menuBtn.addEventListener('click', () => {
-      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!expanded));
-      mobileNav.style.maxHeight = mobileNav.style.maxHeight ? '' : mobileNav.scrollHeight + 'px';
+    function setMobileMenuOpen(open) {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      mobileNav.hidden = !open;
+    }
+
+    menuBtn.addEventListener('click', () => setMobileMenuOpen(mobileNav.hidden));
+    mobileNav.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuBtn.focus();
+      }
     });
+
+    mobileNav.querySelector('a[href="#giving"]').addEventListener('click', () => setMobileMenuOpen(false));
 
     // Search functionality
     function runSearch(term) {

@@ -7,12 +7,8 @@
 <title>Crossfire Worship Center</title>
   <link href="https://crossfireworshipcenter.org/wp-content/uploads/2023/04/Church-Of-God-Logo-58x63.png" rel="icon" type="image/png"/>
 
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crossfire Worship Center</title>
-
-  <!-- Tailwind + Icons + Fonts (CDNs) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Site layout, icons and fonts -->
+  <link rel="stylesheet" href="/wp-content/themes/crossfire-static/layout.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -55,16 +51,14 @@
     :root {
       --color-primary: #173262;
       --color-secondary: #d09a2a;
-      --header-height: 72px;
       --transition-smooth: all .24s ease;
     }
     html, body { scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
     .container { max-width: 1168px; }
-    #staff, #giving, #pastoral-network { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
     .nav-scrolled { background: rgba(255,255,255,.92); backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgba(0,0,0,.08); }
 
-    .nav-link { padding: 12px 10px; border-radius: .6rem; }
+    .nav-link { padding: 10px; border-radius: .6rem; }
     .nav-link:hover, .nav-link:focus { color: var(--color-secondary); outline: none; }
     .btn-primary { display:inline-flex; align-items:center; gap:.5rem; background: var(--color-secondary); color: white; padding: 10px 18px; border-radius: 9999px; font-weight: 700; box-shadow: 0 6px 16px rgba(208,154,42,.3); transition: var(--transition-smooth); }
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(208,154,42,.34); }
@@ -216,56 +210,54 @@
 
   <!-- Header / Nav -->
   <header id="siteHeader" class="sticky top-0 z-40 bg-white/90 backdrop-blur">
-    <div class="container mx-auto px-4" style="height:var(--header-height)">
-      <div class="h-full flex items-center gap-6">
-        <a href="#home" class="flex items-center gap-3 shrink-0">
-          <img loading="lazy" width="48" height="52" src="https://crossfireworshipcenter.org/wp-content/uploads/2023/04/Church-Of-God-Logo-58x63.png" alt="CWC Logo" class="h-8 w-auto">
-          <span class="font-extrabold text-[color:var(--color-primary)] text-lg leading-tight hidden sm:block">Crossfire<br/>Worship<br/>Center</span>
-        </a>
+    <div class="site-header-inner container mx-auto px-4">
+      <a href="#home" class="site-brand flex items-center gap-3">
+        <img loading="lazy" width="48" height="52" src="https://crossfireworshipcenter.org/wp-content/uploads/2023/04/Church-Of-God-Logo-58x63.png" alt="CWC Logo" class="h-8 w-auto">
+        <span class="font-extrabold text-[color:var(--color-primary)] text-sm sm:text-lg leading-tight">Crossfire Worship Center</span>
+      </a>
 
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-1 font-semibold text-[color:var(--color-primary)]">
-          <a class="nav-link" href="#home">Home</a>
-          <div class="menu-wrap" id="aboutMenu">
-            <button class="nav-link flex items-center gap-1 focus-ring" aria-haspopup="true" aria-expanded="false">About <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
-            <ul class="menu-panel">
-            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/about-2/">Get to Know Us</a></li>
-              <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/declaration_of_faith.html" data-page-link="declaration-of-faith">Declaration of Faith</a></li>
-              <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#about">Who We Are</a></li>
-              <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#ministries">Ministries</a></li>
-              <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#staff">Pastoral Staff</a></li>
-            </ul>
-          </div>
-          <a class="nav-link" href="#sermons">Sermons</a>
-          <a class="nav-link" href="#events">Events</a>
-          <a class="nav-link" href="#testimonials">Testimonials</a>
-          <a class="nav-link" href="#visitor">Visitor Info</a>
-          <a class="nav-link" href="#resources">Resources</a>
-          
-          <a class="nav-link" href="contact.html">Contact</a>
-          <a class="nav-link" href="gallery.html">Gallery</a>
-          <a id="liveNav" class="nav-link hidden items-center gap-2" href="#live">
-            <span id="liveDot" class="live-dot"></span><span>Live</span>
-          </a>
-        </nav>
-
-        <div class="hidden md:flex items-center gap-2 ml-auto">
-          <form id="siteSearch" role="search" aria-label="Site search" class="flex items-center gap-2">
-            <label class="sr-only" for="q">Search</label>
-            <input id="q" name="q" type="search" placeholder="Search site..." class="search-input w-56">
-            <button class="btn-outline text-sm" type="submit">Search</button>
-          </form>
-          <a class="btn-primary" href="#giving"><i class="fa-solid fa-heart"></i><span>Give</span></a>
-          <a class="btn-outline text-sm" href="Members/members.html">Members</a>
+      <!-- Desktop Nav -->
+      <nav class="site-desktop-nav items-center gap-1 font-semibold text-[color:var(--color-primary)]">
+        <a class="nav-link" href="#home">Home</a>
+        <div class="menu-wrap" id="aboutMenu">
+          <button class="nav-link flex items-center gap-1 focus-ring" aria-haspopup="true" aria-expanded="false">About <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+          <ul class="menu-panel">
+          <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/about-2/">Get to Know Us</a></li>
+            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/declaration_of_faith.html" data-page-link="declaration-of-faith">Declaration of Faith</a></li>
+            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#about">Who We Are</a></li>
+            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#ministries">Ministries</a></li>
+            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#staff">Pastoral Staff</a></li>
+          </ul>
         </div>
+        <a class="nav-link" href="#sermons">Sermons</a>
+        <a class="nav-link" href="#events">Events</a>
+        <a class="nav-link" href="#testimonials">Testimonials</a>
+        <a class="nav-link" href="#visitor">Visitor Info</a>
+        <a class="nav-link" href="#resources">Resources</a>
 
-        <!-- Mobile menu button -->
-        <button id="menuBtn" class="md:hidden text-2xl text-[color:var(--color-primary)] ml-auto" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars"></i></button>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="nav-link" href="gallery.html">Gallery</a>
+        <a id="liveNav" class="nav-link hidden items-center gap-2" href="#live">
+          <span id="liveDot" class="live-dot"></span><span>Live</span>
+        </a>
+      </nav>
+
+      <div class="site-header-actions items-center gap-2">
+        <form id="siteSearch" role="search" aria-label="Site search" class="flex items-center gap-2">
+          <label class="sr-only" for="q">Search</label>
+          <input id="q" name="q" type="search" placeholder="Search site..." class="search-input w-48">
+          <button class="btn-outline text-sm" type="submit">Search</button>
+        </form>
+        <a class="btn-primary" href="#giving"><i class="fa-solid fa-heart"></i><span>Give</span></a>
+        <a class="btn-outline text-sm" href="Members/members.html">Members</a>
       </div>
+
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="site-menu-button text-2xl text-[color:var(--color-primary)]" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     </div>
 
     <!-- Mobile nav -->
-    <div id="mobileNav" class="md:hidden max-h-0 overflow-hidden transition-all duration-500 bg-white border-t">
+    <div id="mobileNav" class="site-mobile-nav bg-white border-t" hidden>
       <div class="px-4 py-3 grid grid-cols-2 gap-2 text-[color:var(--color-primary)] font-semibold">
         <a href="#home" class="py-2">Home</a>
         <a href="/about-2/" class="py-2">Get to Know Us</a>
@@ -877,17 +869,21 @@
     // ===== Mobile menu =====
     const menuBtn = document.getElementById('menuBtn');
     const mobileNav = document.getElementById('mobileNav');
-    menuBtn.addEventListener('click', () => {
-      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!expanded));
-      mobileNav.style.maxHeight = mobileNav.style.maxHeight ? '' : mobileNav.scrollHeight + 'px';
+    function setMobileMenuOpen(open) {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      mobileNav.hidden = !open;
+    }
+
+    menuBtn.addEventListener('click', () => setMobileMenuOpen(mobileNav.hidden));
+    mobileNav.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuBtn.focus();
+      }
     });
 
     mobileNav.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener('click', () => {
-        menuBtn.setAttribute('aria-expanded', 'false');
-        mobileNav.style.maxHeight = '';
-      });
+      link.addEventListener('click', () => setMobileMenuOpen(false));
     });
 
     // ===== About dropdown =====

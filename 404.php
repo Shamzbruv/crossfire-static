@@ -45,7 +45,7 @@ if ($theme_root !== false && $is_html_request && $is_safe_path) {
 
         header('Content-Type: text/html; charset=UTF-8');
         header('X-Crossfire-Static-Route: 404-template');
-        readfile($requested_file);
+        crossfire_render_static_html($requested_file);
         exit;
     }
 }
@@ -59,4 +59,4 @@ if (function_exists('status_header')) {
 }
 
 header('Content-Type: text/html; charset=UTF-8');
-readfile(__DIR__ . DIRECTORY_SEPARATOR . 'index.html');
+crossfire_render_static_html(__DIR__ . DIRECTORY_SEPARATOR . 'index.html');

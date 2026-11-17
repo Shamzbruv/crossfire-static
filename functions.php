@@ -13,6 +13,56 @@ if (!defined('ABSPATH')) {
 }
 
 /**
+ * Resolve bundled assets against the installed theme directory.
+ * This also supports installing an immutable GitHub release archive.
+ */
+function crossfire_render_static_html($file) {
+    $html = file_get_contents($file);
+    if ($html === false) {
+        status_header(500);
+        return;
+    }
+    echo str_replace(
+        '/wp-content/themes/crossfire-static/layout.css',
+        esc_url(get_stylesheet_directory_uri() . '/layout.css'),
+        $html
+    );
+}
+
+/**
+ * Send existing public WordPress URLs to their matching GitHub pages.
+ * Keep the original page records and bypass redirects for previews and POSTs.
+ */
+function crossfire_redirect_legacy_page($request_path) {
+    $method = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET';
+    if (!in_array($method, array('GET', 'HEAD'), true) || isset($_GET['preview'])) {
+        return;
+    }
+    $routes = array(
+        '/about-2' => '/get_to_know_us.html',
+        '/about' => '/get_to_know_us.html',
+        '/about.html' => '/get_to_know_us.html',
+        '/donate' => '/donate.integrated.html',
+        '/contact-us' => '/contact.html',
+        '/contact' => '/contact.html',
+        '/gallery-2' => '/gallery.html',
+        '/gallery' => '/gallery.html',
+        '/declaration-of-faith' => '/declaration_of_faith.html',
+        '/ministries' => '/men_ministry.html',
+        '/womens-ministry' => '/women_ministry.html',
+        '/youth-ministry-2' => '/youth_ministry.html',
+        '/praise-and-worship' => '/praise_and_worship.html',
+        '/welcome' => '/index.html',
+        '/Members/members.html' => '/members.html',
+    );
+    $path = rtrim($request_path, '/');
+    if (isset($routes[$path])) {
+        wp_safe_redirect(home_url($routes[$path]), 301, 'Crossfire Static');
+        exit;
+    }
+}
+
+/**
  * Serve a safe root-level HTML file from this exact theme directory.
  */
 function crossfire_serve_static_html_page() {
@@ -31,9 +81,11 @@ function crossfire_serve_static_html_page() {
         status_header(200);
         nocache_headers();
         header('Content-Type: text/plain; charset=UTF-8');
-        echo 'crossfire-static-router-v4';
+        echo 'crossfire-static-router-v5';
         exit;
     }
+
+    crossfire_redirect_legacy_page($decoded_path);
 
     // Only allow simple root-level HTML filenames such as gallery.html.
     if (!preg_match('/^(?:[A-Za-z0-9_-]+|donate\.integrated)\.html$/', $filename)) {
@@ -53,8 +105,8 @@ function crossfire_serve_static_html_page() {
     status_header(200);
     nocache_headers();
     header('Content-Type: text/html; charset=UTF-8');
-    header('X-Crossfire-Static-Route: functions-v4');
-    readfile($requested_file);
+    header('X-Crossfire-Static-Route: functions-v5');
+    crossfire_render_static_html($requested_file);
     exit;
 }
 

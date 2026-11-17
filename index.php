@@ -17,7 +17,7 @@ if (isset($_GET['crossfire_route_check'])) {
     status_header(200);
     nocache_headers();
     header('Content-Type: text/plain; charset=UTF-8');
-    echo 'crossfire-static-router-v4';
+    echo 'crossfire-static-router-v5';
     exit;
 }
 
@@ -33,11 +33,11 @@ if (
         status_header(200);
         nocache_headers();
         header('Content-Type: text/html; charset=UTF-8');
-        header('X-Crossfire-Static-Route: index-v4');
-        readfile($requested_file);
+        header('X-Crossfire-Static-Route: index-v5');
+        crossfire_render_static_html($requested_file);
         exit;
     }
 }
 
 header('Content-Type: text/html; charset=UTF-8');
-readfile(__DIR__ . DIRECTORY_SEPARATOR . 'index.html');
+crossfire_render_static_html(__DIR__ . DIRECTORY_SEPARATOR . 'index.html');

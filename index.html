@@ -222,7 +222,7 @@
         <div class="menu-wrap" id="aboutMenu">
           <button class="nav-link flex items-center gap-1 focus-ring" aria-haspopup="true" aria-expanded="false">About <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
           <ul class="menu-panel">
-          <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/about-2/">Get to Know Us</a></li>
+          <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/get_to_know_us.html">Get to Know Us</a></li>
             <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/declaration_of_faith.html" data-page-link="declaration-of-faith">Declaration of Faith</a></li>
             <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#about">Who We Are</a></li>
             <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#ministries">Ministries</a></li>
@@ -249,7 +249,7 @@
           <button class="btn-outline text-sm" type="submit">Search</button>
         </form>
         <a class="btn-primary" href="#giving"><i class="fa-solid fa-heart"></i><span>Give</span></a>
-        <a class="btn-outline text-sm" href="Members/members.html">Members</a>
+        <a class="btn-outline text-sm" href="/members.html">Members</a>
       </div>
 
       <!-- Mobile menu button -->
@@ -260,7 +260,7 @@
     <div id="mobileNav" class="site-mobile-nav bg-white border-t" hidden>
       <div class="px-4 py-3 grid grid-cols-2 gap-2 text-[color:var(--color-primary)] font-semibold">
         <a href="#home" class="py-2">Home</a>
-        <a href="/about-2/" class="py-2">Get to Know Us</a>
+        <a href="/get_to_know_us.html" class="py-2">Get to Know Us</a>
         <a href="/declaration_of_faith.html" data-page-link="declaration-of-faith" class="py-2">Declaration of Faith</a>
         <a href="#sermons" class="py-2">Sermons</a>
         <a href="#events" class="py-2">Events</a>
@@ -270,7 +270,7 @@
         <a href="#resources" class="py-2">Resources</a>
         <a id="liveNavMobile" href="#live" class="py-2 hidden">Live</a>
         <a href="#giving" class="py-2">Give</a>
-        <a href="Members/members.html" class="py-2">Members</a>
+        <a href="/members.html" class="py-2">Members</a>
               <a href="contact.html" class="py-2">Contact</a>
         <a href="gallery.html" class="py-2">Gallery</a>
 </div>
@@ -458,7 +458,7 @@
               <p>She enjoys reading and listening to music and she loves to sing. Reverend Taylor loves the Lord and seeks to please him in every area of her life.</p>
             </div>
           </article>
-          <a href="/about-2/" class="font-semibold text-blue-800 underline">Read the full biographies and church history</a>
+          <a href="/get_to_know_us.html" class="font-semibold text-blue-800 underline">Read the full biographies and church history</a>
         </div>
       </div>
     </div>
@@ -738,7 +738,7 @@
         </details>
         </div>
       </div>
-      <a href="/donate/" class="mt-6 inline-block font-semibold text-blue-800 underline">View the church’s giving page</a>
+      <a href="/donate.integrated.html" class="mt-6 inline-block font-semibold text-blue-800 underline">View the church’s giving page</a>
     </div>
   </section>
 
@@ -1092,7 +1092,7 @@
   const auth = getAuth();
 
   function updateMembersLinks(dest) {
-    const links = document.querySelectorAll('a[href="Members/members.html"]');
+    const links = document.querySelectorAll('a[href="/members.html"]');
     links.forEach(a => a.setAttribute('href', dest));
   }
 

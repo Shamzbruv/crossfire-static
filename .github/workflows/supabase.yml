@@ -20,5 +20,5 @@ jobs:
         with: { node-version: 22 }
       - run: node scripts/deploy-supabase.mjs
       - uses: supabase/setup-cli@v1
-        with: { version: latest }
-      - run: supabase functions deploy staff-accounts --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api
+        with: { version: 3.8.0 }
+      - run: supabase functions deploy staff-accounts --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api --yes

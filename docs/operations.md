@@ -1,7 +1,7 @@
 # Operations
 
 ## Deploying
-Railway deploys the site when the branch it follows is pushed. It waits for `/health` before switching over, so a broken build does not replace a working one. After merging to `main`, change the branch in Railway → *website* → *Settings* → *Source*.
+Railway deploys the site when the branch it follows is pushed. It waits for `/health` before switching over, so a broken build does not replace a working one. After merging to `main`, change the branch in Railway → *website* → *Settings* → *Source*. If a push does not start a deployment, check there that Railway's GitHub app may read this repository.
 
 `.github/workflows/supabase.yml` applies new files in `supabase/migrations/` and the `staff-accounts` function. Add a new, higher-numbered file for each database change; never edit one that has been applied. `.github/workflows/test.yml` runs the tests.
 

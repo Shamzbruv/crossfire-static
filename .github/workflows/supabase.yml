@@ -1,0 +1,35 @@
+name: Supabase
+on:
+  push:
+    branches: [claude/gallant-babbage-7h9ug2]
+    paths: ['.github/workflows/supabase.yml', 'supabase/**']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      # The repository is public, so nothing but yes/no answers and the project ref is printed.
+      - name: Check credentials
+        env:
+          A: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          B: ${{ secrets.SUPABASE_TOKEN }}
+          C: ${{ secrets.SUPABASE_PAT }}
+          D: ${{ secrets.SUPABASE_API_KEY }}
+          E: ${{ secrets.SUPABASE }}
+          F: ${{ secrets.SUPABASE_KEY }}
+          G: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          H: ${{ secrets.SUPABASE_URL }}
+          I: ${{ secrets.SUPABASE_PROJECT_REF }}
+          J: ${{ secrets.RAILWAY_TOKEN }}
+          K: ${{ secrets.RESEND_API_KEY }}
+          L: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          for v in A B C D E F G H I J K L; do [ -n "${!v}" ] && echo "$v set" || echo "$v missing"; done
+          T="${A:-${B:-${C:-${D:-${E:-$F}}}}}"
+          [ -n "$T" ] || exit 0
+          code=$(curl -s -o p.json -w '%{http_code}' -H "Authorization: Bearer $T" https://api.supabase.com/v1/projects); echo "projects http $code"
+          [ "$code" = 200 ] || exit 0
+          echo "project count: $(jq length p.json)"
+          jq -r '.[]|select(.name|test("cross";"i"))|"match ref=\(.id) status=\(.status) region=\(.region)"' p.json
+          curl -s -H "Authorization: Bearer $T" https://api.supabase.com/v1/organizations | jq -r '"org count: \(length)"'

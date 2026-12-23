@@ -1,0 +1,24 @@
+# Applies database changes to the live Supabase project when they are pushed.
+name: Deploy database
+on:
+  push:
+    branches: [main, claude/gallant-babbage-7h9ug2]
+    paths: ['supabase/**', 'scripts/deploy-supabase.mjs', '.github/workflows/supabase.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: supabase-live, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_TOKEN }}
+      SUPABASE_PROJECT_REF: hobuyflfjmkxstngjwoh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/deploy-supabase.mjs
+      - uses: supabase/setup-cli@v1
+        with: { version: 3.8.0 }
+      - run: supabase functions deploy staff-accounts --project-ref "$SUPABASE_PROJECT_REF" --no-verify-jwt --use-api --yes

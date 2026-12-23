@@ -1,0 +1,34 @@
+{
+  "name": "crossfire-worship-center",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --env-file=.env --watch server/index.js",
+    "build:css": "tailwindcss --input scripts/layout.input.css --output public/layout.css --content './public/index.html,./public/donate.integrated.html,./public/join.html,./public/404.html,./public/js/site.js' --minify",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "cheerio": "^1.2.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "htm": "^3.1.1",
+    "luxon": "^3.7.2",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "overrides": {
+    "parse5": "^8.1.1",
+    "css-what": "^8.1.0",
+    "parse5-htmlparser2-tree-adapter": "^8.0.2"
+  }
+}

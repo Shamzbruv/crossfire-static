@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossfire Worship Center</title>
+  <link href="/images/logo.png" rel="icon" type="image/png"/>
+
+  <!-- Site layout, icons and fonts -->
+  <link rel="stylesheet" href="/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- SEO basics -->
+  <meta name="description" content="Crossfire Worship Center — a Bible-based Pentecostal church in fellowship and mission. Watch sermons, see events, send prayer requests, give online, and get connected." />
+  <link rel="canonical" href="https://crossfireworshipcenter.org/" />
+
+  <!-- JSON-LD: Organization + Website + SearchAction -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Crossfire Worship Center",
+        "url": "https://crossfireworshipcenter.org/",
+        "logo": "https://crossfireworshipcenter.org/images/logo.png",
+        "sameAs": [
+          "https://www.facebook.com/CrossfireWorshipCenter",
+          "https://www.youtube.com/@crossfireworshipcentercwc6729"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "url": "https://crossfireworshipcenter.org/",
+        "name": "Crossfire Worship Center"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --color-primary: #173262;
+      --color-secondary: #d09a2a;
+      --transition-smooth: all .24s ease;
+    }
+    html, body { scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
+    .container { max-width: 1168px; }
+
+    .nav-scrolled { background: rgba(255,255,255,.92); backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+
+    .nav-link { padding: 10px; border-radius: .6rem; }
+    .nav-link:hover, .nav-link:focus { color: var(--color-secondary); outline: none; }
+    .btn-primary { display:inline-flex; align-items:center; gap:.5rem; background: var(--color-secondary); color: white; padding: 10px 18px; border-radius: 9999px; font-weight: 700; box-shadow: 0 6px 16px rgba(208,154,42,.3); transition: var(--transition-smooth); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(208,154,42,.34); }
+    .btn-outline { border:2px solid var(--color-secondary); color: var(--color-secondary); padding: 8px 16px; border-radius: 9999px; font-weight: 700; }
+    .btn-outline:hover { background: var(--color-secondary); color: white; }
+    #home .btn-outline { color: white; border-color: white; background: rgba(0,0,0,.35); }
+    #home .btn-outline:hover { background: white; color: var(--color-primary); }
+
+    .card { border-radius: 1rem; box-shadow: 0 10px 20px rgba(0,0,0,.06); transition: var(--transition-smooth); background: white; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 26px rgba(0,0,0,.1); }
+
+    /* Dropdown usability */
+    .menu-wrap { position: relative; }
+    .menu-panel {
+      position: absolute; left: 0; top: calc(100% + 10px);
+      background: white; border-radius: 14px; padding: 10px; width: 260px;
+      box-shadow: 0 18px 40px rgba(10,22,50,.12);
+      opacity: 0; transform: translateY(-4px); pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+    .menu-wrap.open .menu-panel,
+    .menu-wrap:focus-within .menu-panel,
+    .menu-wrap:hover .menu-panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .menu-wrap::after { content:""; position:absolute; left:-10px; right:-10px; top:100%; height:16px; }
+
+    .live-dot { width:10px; height:10px; border-radius:9999px; background:#9CA3AF; }
+    .live-on { background:#ef4444; box-shadow:0 0 0 0 rgba(239,68,68,.7); animation:pulse 1.5s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,.6); } 70% { box-shadow: 0 0 0 10px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
+
+    .search-input { border-radius: 9999px; padding: .6rem 1rem; border:1.5px solid #E5E7EB; outline: none; }
+    .search-input:focus { border-color: var(--color-secondary); box-shadow: 0 0 0 3px rgba(208,154,42,.2); }
+
+    /* Sermon thumbnails (avoid unavailable embeds) */
+    .sermon-thumb { position: relative; overflow:hidden; border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+    .sermon-thumb img { width:100%; height: 220px; object-fit: cover; display:block; }
+    .sermon-thumb::after { content:"\f04b"; font-family:"Font Awesome 6 Free"; font-weight:900; position:absolute; inset:auto auto 10px 10px; color:white; background: rgba(0,0,0,.6); width:36px; height:36px; display:grid; place-items:center; border-radius:9999px; }
+
+    .network-list:not(.is-open) > :nth-child(n+4) { display: none; }
+
+    /* Focus outline utility */
+    .focus-ring:focus { outline: 2px solid var(--color-secondary); outline-offset: 2px; }
+
+  </style>
+
+
+
+<style>html,body{height:100%}body{min-height:100vh}</style>
+
+<style id="about-navigation-fix">
+  #aboutMenu .menu-panel {
+    top: 100%;
+    margin-top: 0;
+    z-index: 9999;
+    pointer-events: auto;
+  }
+  #aboutMenu .menu-panel a {
+    position: relative;
+    z-index: 10000;
+    pointer-events: auto;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  #aboutMenu::after { pointer-events: none; }
+</style>
+</head>
+<body class="bg-gray-50">
+  <!-- Under Construction Modal -->
+  <dialog id="ucModal" class="rounded-xl p-0 w-[92vw] max-w-md shadow-2xl">
+    <form method="dialog" class="p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-bold text-[color:var(--color-primary)]">Members Area</h3>
+        <button value="cancel" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="flex flex-col items-center text-center gap-3 py-2">
+        <!-- Simple construction animation: spinning gear + bouncing cone -->
+        <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#ef4444"/>
+            </linearGradient>
+          </defs>
+          <!-- Gear -->
+          <g transform="translate(60,60)">
+            <g id="gear" style="transform-origin: 60px 60px;">
+              <circle cx="0" cy="0" r="22" fill="none" stroke="#9ca3af" stroke-width="8"/>
+              <g fill="#9ca3af">
+                <rect x="-4" y="-44" width="8" height="14" rx="2"/>
+                <rect x="-4" y="30" width="8" height="14" rx="2"/>
+                <rect x="-44" y="-4" width="14" height="8" rx="2"/>
+                <rect x="30" y="-4" width="14" height="8" rx="2"/>
+                <rect x="22" y="22" width="12" height="8" rx="2" transform="rotate(45)"/>
+                <rect x="-34" y="-34" width="12" height="8" rx="2" transform="rotate(45)"/>
+                <rect x="-34" y="26" width="12" height="8" rx="2" transform="rotate(-45)"/>
+                <rect x="22" y="-30" width="12" height="8" rx="2" transform="rotate(-45)"/>
+              </g>
+            </g>
+          </g>
+          <!-- Cone -->
+          <g transform="translate(60,100)">
+            <polygon points="-18,0 18,0 0,-36" fill="url(#g1)">
+              <animate attributeName="transform" dur="1.2s" values="translate(0,0); translate(0,-6); translate(0,0)" repeatCount="indefinite"/>
+            </polygon>
+            <rect x="-20" y="0" width="40" height="6" rx="3" fill="#e5e7eb" />
+          </g>
+          <animateTransform xlink:href="#gear" attributeName="transform" attributeType="XML" type="rotate" from="0 60 60" to="360 60 60" dur="2s" repeatCount="indefinite"/>
+        </svg>
+        <p class="text-gray-700 font-medium">Under construction — coming soon.</p>
+        <p class="text-xs text-gray-500">We’re building the new Members experience. Thanks for your patience.</p>
+      </div>
+      <div class="flex gap-2">
+        <button value="cancel" class="btn-outline w-full">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+
+  <!-- Top info bar (driven by Events; hidden if none) -->
+  <div id="topInfoBar" class="bg-[color:var(--color-primary)] text-white text-xs hidden">
+    <div class="container mx-auto px-4 py-2 flex flex-wrap items-center gap-2">
+      <div id="topInfoPills" class="flex flex-wrap gap-2"></div>
+      <span class="ml-auto hidden md:inline-flex gap-3">
+        <a aria-label="Facebook" href="https://www.facebook.com/CrossfireWorshipCenter" data-cms="church_info" data-href="facebook" class="hover:text-yellow-300"><i class="fab fa-facebook-f"></i></a>
+        <a aria-label="YouTube" href="https://www.youtube.com/@crossfireworshipcentercwc6729" data-cms="church_info" data-href="youtube" class="hover:text-yellow-300"><i class="fab fa-youtube"></i></a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-white/90 backdrop-blur">
+    <div class="site-header-inner container mx-auto px-4">
+      <a href="#home" class="site-brand flex items-center gap-3">
+        <img loading="lazy" width="48" height="52" src="/images/logo.png" alt="CWC Logo" class="h-8 w-auto">
+        <span class="font-extrabold text-[color:var(--color-primary)] text-sm sm:text-lg leading-tight">Crossfire Worship Center</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="site-desktop-nav items-center gap-1 font-semibold text-[color:var(--color-primary)]">
+        <a class="nav-link" href="#home">Home</a>
+        <div class="menu-wrap" id="aboutMenu">
+          <button class="nav-link flex items-center gap-1 focus-ring" aria-haspopup="true" aria-expanded="false">About <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+          <ul class="menu-panel">
+          <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/get_to_know_us.html">Get to Know Us</a></li>
+            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="/declaration_of_faith.html" data-page-link="declaration-of-faith">Declaration of Faith</a></li>
+            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#about">Who We Are</a></li>
+            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#ministries">Ministries</a></li>
+            <li><a class="block px-3 py-3 rounded-lg hover:bg-blue-50" href="#staff">Pastoral Staff</a></li>
+          </ul>
+        </div>
+        <a class="nav-link" href="#sermons">Sermons</a>
+        <a class="nav-link" href="#events">Events</a>
+        <a class="nav-link" href="#testimonials">Testimonials</a>
+        <a class="nav-link" href="#visitor">Visitor Info</a>
+        <a class="nav-link" href="/join.html">Join Us</a>
+        <a class="nav-link" href="#resources">Resources</a>
+
+        <a class="nav-link" href="/contact.html">Contact</a>
+        <a class="nav-link" href="/gallery.html">Gallery</a>
+        <a id="liveNav" class="nav-link hidden items-center gap-2" href="#live">
+          <span id="liveDot" class="live-dot"></span><span>Live</span>
+        </a>
+      </nav>
+
+      <div class="site-header-actions items-center gap-2">
+        <form id="siteSearch" role="search" aria-label="Site search" class="flex items-center gap-2">
+          <label class="sr-only" for="q">Search</label>
+          <input id="q" name="q" type="search" placeholder="Search site..." class="search-input w-48">
+          <button class="btn-outline text-sm" type="submit">Search</button>
+        </form>
+        <a class="btn-primary" href="#giving"><i class="fa-solid fa-heart"></i><span>Give</span></a>
+        <a class="btn-outline text-sm" href="/members.html">Members</a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="site-menu-button text-2xl text-[color:var(--color-primary)]" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="site-mobile-nav bg-white border-t" hidden>
+      <div class="px-4 py-3 grid grid-cols-2 gap-2 text-[color:var(--color-primary)] font-semibold">
+        <a href="#home" class="py-2">Home</a>
+        <a href="/get_to_know_us.html" class="py-2">Get to Know Us</a>
+        <a href="/declaration_of_faith.html" data-page-link="declaration-of-faith" class="py-2">Declaration of Faith</a>
+        <a href="#sermons" class="py-2">Sermons</a>
+        <a href="#events" class="py-2">Events</a>
+        <a href="#staff" class="py-2">Pastoral Staff</a>
+        <a href="#testimonials" class="py-2">Testimonials</a>
+        <a href="#visitor" class="py-2">Visitor Info</a>
+        <a href="/join.html" class="py-2">Join Our Church</a>
+        <a href="#resources" class="py-2">Resources</a>
+        <a id="liveNavMobile" href="#live" class="py-2 hidden">Live</a>
+        <a href="#giving" class="py-2">Give</a>
+        <a href="/members.html" class="py-2">Members</a>
+              <a href="/contact.html" class="py-2">Contact</a>
+        <a href="/gallery.html" class="py-2">Gallery</a>
+</div>
+      <div class="px-4 pb-4">
+        <form id="siteSearchMobile" role="search">
+          <input id="qMobile" name="q" type="search" placeholder="Search site..." class="search-input w-full">
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" data-cms="home_hero" class="relative h-[76vh] md:h-[84vh] flex items-center">
+    <img data-field="image" fetchpriority="high" src="/images/church-sanctuary.webp"
+      alt="Worship background" class="absolute inset-0 w-full h-full object-cover" width="1600" height="1200">
+    <div class="absolute inset-0 bg-gradient-to-tr from-black/70 via-black/40 to-transparent"></div>
+    <div class="relative z-10 container mx-auto px-4 text-white">
+      <h1 data-field="heading" class="text-4xl md:text-6xl font-extrabold">Welcome to Crossfire Worship Center</h1>
+      <p data-field="text" class="mt-4 max-w-2xl text-lg md:text-xl text-white/90">A Bible-based Pentecostal church where you can grow in faith and community.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#plan-a-visit" class="btn-primary"><span>Plan a Visit</span></a>
+        <a href="/join.html" class="btn-outline text-white border-white hover:bg-white hover:text-[color:var(--color-primary)]">Join Our Church</a>
+        <a href="#sermons" class="btn-outline text-white border-white hover:bg-white hover:text-[color:var(--color-primary)]">Watch Sermons</a>
+      
+        <a href="/gallery.html" class="btn-outline text-white border-white hover:bg-white hover:text-[color:var(--color-primary)]">View Gallery</a></div>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENTS (hidden when there are none) -->
+  <section id="announcements" class="bg-gray-50" aria-labelledby="announcements-heading" hidden>
+    <div class="container mx-auto px-4 pt-12">
+      <h2 id="announcements-heading" class="text-3xl font-extrabold text-[color:var(--color-primary)] mb-6">Announcements</h2>
+      <div id="announcementList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED (events and posters chosen in the admin portal) -->
+  <section id="featured" class="bg-gray-50" aria-labelledby="featured-heading" hidden>
+    <div class="container mx-auto px-4 py-12">
+      <h2 id="featured-heading" class="text-3xl font-extrabold text-[color:var(--color-primary)] mb-6">Coming Up</h2>
+      <div id="featuredList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" data-cms="home_about" class="bg-white">
+    <div class="container mx-auto px-4 py-16 grid md:grid-cols-2 gap-8 items-start">
+      <div class="card p-8">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-[color:var(--color-primary)] text-white p-3 rounded-full"><i class="fa-solid fa-eye"></i></div>
+          <h2 class="text-2xl font-extrabold text-[color:var(--color-primary)]">Our Vision</h2>
+        </div>
+        <p data-field="vision">Our vision is to become a biblically rooted and culturally sensitive church, where every member is actively involved in ministry. We pledge to make disciples and
+          nurture people into a relationship with the Lord. Where they sit at His feet, listen to His voice, grow to know Him intimately, and become like Him. Our vision will be accomplished when we share the Word, show the Word, teach the Word, and serve the Word. </p>
+      </div>
+      <div class="card p-8">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-[color:var(--color-primary)] text-white p-3 rounded-full"><i class="fa-solid fa-bullseye"></i></div>
+          <h2 class="text-2xl font-extrabold text-[color:var(--color-primary)]">Our Mission</h2>
+        </div>
+        <p data-field="mission">Crossfire Worship Center is a movement that is committed to the authority of scripture for faith and direction. A fellowship whose worship will bring God’s power into the life of the church, and God’s power will extend through the lives of the believer. A church that is directed by the Holy Spirit, understanding that the
+          baptism of the Holy Spirit is a personal blessing and endowment of power to
+          witness and serve, in fulfilling the great commission. A church that loves all people and stands opposed to any actions or policies that discriminate against any people, group, or individual because of their race, color, or nationality. </p>
+      </div>
+    </div>
+  </section>
+
+    <!-- MINISTRIES -->
+    <section id="ministries" data-cms="home_ministries" class="bg-gray-50">
+      <div class="container mx-auto px-4 py-16">
+        <h2 class="text-3xl font-extrabold text-[color:var(--color-primary)] text-center mb-10">Our Ministries</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-list="items">
+  <article class="card overflow-hidden"><a class="block group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[color:var(--color-secondary)]" data-href="link" href="/men_ministry.html"><img data-field="image" loading="lazy" src="/images/mens-ministry.webp" alt="Men's Ministry" class="w-full h-40 object-cover" width="1024" height="432">
+            <div class="p-5">
+              <h3 data-field="title" class="font-bold text-lg">Men's Ministry</h3>
+              <p data-field="text" class="text-sm text-gray-600 mt-1">Building godly men through fellowship, study, and service.</p>
+            </div></a></article>
+  <article class="card overflow-hidden"><a class="block group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[color:var(--color-secondary)]" data-href="link" href="/women_ministry.html"><img data-field="image" loading="lazy" src="/images/womens-ministry.webp" alt="Women's Ministry" class="w-full h-40 object-cover" width="1024" height="463">
+            <div class="p-5">
+              <h3 data-field="title" class="font-bold text-lg">Women's Ministry</h3>
+              <p data-field="text" class="text-sm text-gray-600 mt-1">Encouraging women to grow in faith and fellowship.</p>
+            </div></a></article>
+  <article class="card overflow-hidden"><a class="block group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[color:var(--color-secondary)]" data-href="link" href="/youth_ministry.html"><img data-field="image" loading="lazy" src="/images/youth-ministry.webp" alt="Youth Ministry" class="w-full h-40 object-cover" width="1024" height="419">
+            <div class="p-5">
+              <h3 data-field="title" class="font-bold text-lg">Youth Ministry</h3>
+              <p data-field="text" class="text-sm text-gray-600 mt-1">Equipping the next generation to live for Christ.</p>
+            </div></a></article>
+        </div>
+      </div>
+    </section>
+
+  <!-- SERMONS / MEDIA LIBRARY -->
+  <section id="sermons" class="bg-white">
+    <div class="container mx-auto px-4 py-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-3xl font-extrabold text-[color:var(--color-primary)]">Sermons &amp; Media Library</h2>
+        <a id="viewAllSermons" href="https://www.youtube.com/@crossfireworshipcentercwc6729/videos" target="_blank" class="text-[color:var(--color-primary)] hover:text-[color:var(--color-secondary)]">View all</a>
+      </div>
+      <div id="sermonGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamic videos will load here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS CALENDAR -->
+  <section id="events" class="bg-gray-50">
+    <div class="container mx-auto px-4 py-16">
+      <h2 class="text-3xl font-extrabold text-[color:var(--color-primary)] mb-6">Events Calendar</h2>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Upcoming list -->
+        <div class="card p-6">
+          <h3 class="font-bold text-lg mb-4">Upcoming</h3>
+          <ul id="upcoming-events-list" class="space-y-3" aria-live="polite">
+          </ul>
+        </div>
+        <!-- Month, week and list views, drawn by /js/site.js -->
+        <div class="card p-4 md:p-6" id="calendar" aria-label="Church calendar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTERS & FLYERS -->
+  <section id="posters" class="bg-white mt-16">
+    <div class="container mx-auto px-4 py-16">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="bg-[color:var(--color-primary)] text-white p-3 rounded-full">
+          <i class="fa-solid fa-image"></i>
+        </div>
+        <h2 class="text-3xl font-extrabold text-[color:var(--color-primary)]">Posters &amp; Flyers</h2>
+      </div>
+      <div id="posterGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" hidden></div>
+      <div id="posters-empty" class="card flex flex-col items-center justify-center text-center py-20 gap-2">
+        <i class="fa-solid fa-image text-4xl text-gray-400"></i>
+        <p class="text-gray-600 font-medium">No posters available yet. Please check back soon.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section id="staff" data-cms="home_staff" class="bg-white py-16 md:py-24" aria-labelledby="staff-heading">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 id="staff-heading" class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8">Pastoral Staff</h2>
+      <div class="grid gap-8 md:grid-cols-2 md:items-start">
+        <img data-field="image" class="w-full rounded-2xl" loading="lazy" width="1085" height="724"
+          src="/images/pastors-taylor.webp"
+          alt="Bishop Dr. Stulan A. Taylor and Reverend Deborah Price Taylor">
+        <div class="space-y-6">
+          <div class="space-y-6" data-list="people">
+          <article>
+            <p data-field="role" class="text-sm font-semibold uppercase tracking-wide text-slate-600">Founding Pastor</p>
+            <h3 data-field="name" class="mb-2 text-xl font-bold text-slate-900">Bishop Dr. Stulan A. Taylor</h3>
+            <div class="space-y-2 text-slate-700" data-paras="bio">
+              <p>Bishop Dr. Stulan A. Taylor, a naturalized American, was born in the beautiful island of Jamaica. Bishop Taylor is a man of wisdom, hope, encouragement and vision. Bishop Taylor is married to Reverend Deborah Price Taylor and is the proud father of Kevon, Shannon and Skylar.</p>
+              <p>Bishop Taylor grew up as a member of the Seventh Day Adventist Church, where he enjoyed serving the Lord. In 1991, the Lord changed his course and he became a part of the Church of God. Brother Taylor was happy serving the Lord and had no idea what God had planned for his life.</p>
+            </div>
+          </article>
+          <article>
+            <p data-field="role" class="text-sm font-semibold uppercase tracking-wide text-slate-600">First Lady</p>
+            <h3 data-field="name" class="mb-2 text-xl font-bold text-slate-900">Reverend Deborah Price Taylor</h3>
+            <div class="space-y-2 text-slate-700" data-paras="bio">
+              <p>Reverend Deborah Price Taylor was born and raised in Washington, DC, to Ulysses Sherman Price and Esther Wiley Price. She graduated from George Washington University with a Bachelor of Business Administration in Marketing and received a Master of Science in Health Care Administration from the University of Maryland University College.</p>
+              <p>She enjoys reading and listening to music and she loves to sing. Reverend Taylor loves the Lord and seeks to please him in every area of her life.</p>
+            </div>
+          </article>
+          </div>
+          <a href="/get_to_know_us.html" class="inline-block font-semibold text-blue-800 underline">Read the full biographies and church history</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASTORAL NETWORK -->
+  <section id="pastoral-network" data-cms="pastoral_network" class="py-16 md:py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10 md:mb-14">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Pastoral Network</h2>
+        <p data-field="intro" class="text-slate-600 mt-2">Delmarva DC – South District Churches</p>
+      </div>
+
+      <div id="networkList" class="network-list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8" data-list="churches">
+        <article class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 hover:shadow-md transition p-6 flex items-center gap-4">
+          <img data-field="photo" loading="lazy" onerror="this.src='/images/person.svg'" src="https://www.bethelbiblecollegecaribbean.edu.jm/images/article/bishop-oliver-subryan.jpg" alt="Bishop Oliver Subryan" class="w-20 h-20 rounded-full object-cover">
+          <div>
+            <h3 data-field="church" class="font-semibold text-slate-900">Pastor Ebenezer Church</h3>
+            <p data-field="pastor" class="text-slate-600 text-sm">Bishop Oliver Subryan</p>
+            <p data-field="address" class="text-slate-500 text-sm">7550 Buchanan Street, Hyattsville, MD 20784</p>
+          </div>
+        </article>
+        <article class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 hover:shadow-md transition p-6 flex items-center gap-4">
+          <img data-field="photo" loading="lazy" onerror="this.src='/images/person.svg'" src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTniJ97sgsCemkedh4UBZkCGKsSxAcUgo-8yAByzCnISzg6F1x3" alt="Pastor Cynthia Watson" class="w-20 h-20 rounded-full object-cover">
+          <div>
+            <h3 data-field="church" class="font-semibold text-slate-900">Kingdom Solutions</h3>
+            <p data-field="pastor" class="text-slate-600 text-sm">Pastor Cynthia Watson</p>
+            <p data-field="address" class="text-slate-500 text-sm">1450 Mercantile Lane, Suite 227, Largo, MD 20774</p>
+          </div>
+        </article>
+        <article class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 hover:shadow-md transition p-6 flex items-center gap-4">
+          <img data-field="photo" loading="lazy" onerror="this.src='/images/person.svg'" src="https://lifecommunitychurchonline.com/wp-content/uploads/2018/10/Pastor-Brian-Shepard.jpg" alt="Brian Shepard" class="w-20 h-20 rounded-full object-cover">
+          <div>
+            <h3 data-field="church" class="font-semibold text-slate-900">Life Community Church</h3>
+            <p data-field="pastor" class="text-slate-600 text-sm">Brian Shepard, M. Div.</p>
+            <p data-field="address" class="text-slate-500 text-sm">22512 Chancellors Run Road, Great Mills, MD 20634</p>
+          </div>
+        </article>
+        <article class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 hover:shadow-md transition p-6 flex items-center gap-4">
+            <img data-field="photo" loading="lazy" onerror="this.src='/images/person.svg'" src="https://static.wixstatic.com/media/538d57_1b97a1d585a848c69a5667eebcba08ca~mv2.jpg/v1/fill/w_510,h_762,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/538d57_1b97a1d585a848c69a5667eebcba08ca~mv2.jpg" alt="Bishop Jonathon E. Zeigler II" class="w-20 h-20 rounded-full object-cover">
+            <div>
+              <h3 data-field="church" class="font-semibold text-slate-900">National Church of God</h3>
+              <p data-field="pastor" class="text-slate-600 text-sm">Bishop Jonathon E. Zeigler II</p>
+              <p data-field="address" class="text-slate-500 text-sm">6701 Bock Road, Fort Washington, MD 20744</p>
+            </div>
+          </article>
+        <article class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 hover:shadow-md transition p-6 flex items-center gap-4">
+            <img data-field="photo" loading="lazy" onerror="this.src='/images/person.svg'" src="/images/person.svg" alt="Pastor Richard Harrison" class="w-20 h-20 rounded-full object-cover">
+            <div>
+              <h3 data-field="church" class="font-semibold text-slate-900">New Beginnings Church of God</h3>
+              <p data-field="pastor" class="text-slate-600 text-sm">Pastor Richard Harrison</p>
+              <p data-field="address" class="text-slate-500 text-sm">6310 Cipriano Road, Lanham, MD 20706</p>
+            </div>
+          </article>
+        <article class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 hover:shadow-md transition p-6 flex items-center gap-4">
+            <img data-field="photo" loading="lazy" onerror="this.src='/images/person.svg'" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBrv2b7Cn_XwOIGYGq-9f2M2otrkqgiZ8pFQ&s" alt="Pastor Sherise Webb" class="w-20 h-20 rounded-full object-cover">
+            <div>
+              <h3 data-field="church" class="font-semibold text-slate-900">Odenton Church of God</h3>
+              <p data-field="pastor" class="text-slate-600 text-sm">Pastor Sherise Webb</p>
+              <p data-field="address" class="text-slate-500 text-sm">1460 Berger Street, Odenton, MD 21113</p>
+            </div>
+          </article>
+        <article class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 hover:shadow-md transition p-6 flex items-center gap-4">
+            <img data-field="photo" loading="lazy" onerror="this.src='/images/person.svg'" src="https://shepherdshousecog.com/wp-content/uploads/2024/03/IMG_0498-Edit-2-scaled-e1708523014998.jpeg" alt="Rev. Jennifer Porter Cox" class="w-20 h-20 rounded-full object-cover">
+            <div>
+              <h3 data-field="church" class="font-semibold text-slate-900">The Shepherd’s House Church of God</h3>
+              <p data-field="pastor" class="text-slate-600 text-sm">Rev. Jennifer Porter Cox</p>
+              <p data-field="address" class="text-slate-500 text-sm">2503 Larry Avenue, Fort Washington, MD 20744</p>
+            </div>
+          </article>
+        <article class="bg-white rounded-2xl shadow-sm ring-1 ring-black/5 hover:shadow-md transition p-6 flex items-center gap-4">
+            <img data-field="photo" loading="lazy" onerror="this.src='/images/person.svg'" src="https://s3-media0.fl.yelpcdn.com/bphoto/NN5w7oq3C3JuF1TyjKFl9A/o.jpg" alt="Pastor John Miller" class="w-20 h-20 rounded-full object-cover">
+            <div>
+              <h3 data-field="church" class="font-semibold text-slate-900">Voice in the Wilderness</h3>
+              <p data-field="pastor" class="text-slate-600 text-sm">Pastor John Miller</p>
+              <p data-field="address" class="text-slate-500 text-sm">11850 Park Waldorf Lane, Suite 120, Waldorf, MD 20601</p>
+            </div>
+          </article>
+      </div>
+
+      <!-- show more button -->
+      <div class="text-center mt-8">
+        <button id="toggleStaff" type="button" aria-expanded="false" aria-controls="networkList" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-300 bg-white text-slate-800 font-semibold shadow-sm hover:shadow transition">
+          <span>Show more</span>
+          <svg id="chev" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.085l3.71-3.855a.75.75 0 111.08 1.04l-4.24 4.41a.75.75 0 01-1.08 0L5.25 8.27a.75.75 0 01-.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const btn = document.getElementById('toggleStaff');
+        const list = document.getElementById('networkList');
+        if (list.children.length <= 3) btn.hidden = true;
+        btn.addEventListener('click', () => {
+          const open = list.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+          btn.querySelector('span').textContent = open ? 'Show less' : 'Show more';
+          document.getElementById('chev').style.transform = open ? 'rotate(180deg)' : '';
+        });
+      })();
+    </script>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" data-cms="testimonials" class="bg-gray-50">
+    <div class="container mx-auto px-4 py-16">
+      <h2 class="text-3xl font-extrabold text-[color:var(--color-primary)] text-center mb-10">Stories of Impact</h2>
+      <div class="grid md:grid-cols-3 gap-6" data-list="items">
+        <blockquote class="card p-6 text-gray-700">
+          <p data-field="quote">“From my first visit, I felt at home. God is truly moving here.”</p>
+          <footer data-field="name" class="mt-3 text-sm text-gray-500">— Michael</footer>
+        </blockquote>
+        <blockquote class="card p-6 text-gray-700">
+          <p data-field="quote">“The sermons speak to everyday life and point us to Christ.”</p>
+          <footer data-field="name" class="mt-3 text-sm text-gray-500">— Jody</footer>
+        </blockquote>
+        <blockquote class="card p-6 text-gray-700">
+          <p data-field="quote">“Youth ministry helped our teens grow in faith and friendship.”</p>
+          <footer data-field="name" class="mt-3 text-sm text-gray-500">— Renee</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITOR INFO + PRAYER FORM -->
+  <section id="visitor" data-cms="visitor_info" class="bg-white">
+    <div class="container mx-auto px-4 py-16">
+      <h2 class="text-3xl font-extrabold text-[color:var(--color-primary)] mb-6">Visitor Information</h2>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="card p-6 space-y-4">
+          <h3 class="font-bold text-lg">What to Expect</h3>
+          <p data-field="text">Friendly people, Christ-centered worship, and practical teaching from the Bible. Dress as you are. Kids ministry available.</p>
+          <div class="space-y-4" data-list="faqs">
+          <details class="p-4 border rounded">
+            <summary data-field="question" class="font-semibold">Where do I park?</summary>
+            <p data-field="answer" class="mt-2 text-sm text-gray-600">Guest parking is near the main entrance—look for the “Welcome” flags.</p>
+          </details>
+          <details class="p-4 border rounded">
+            <summary data-field="question" class="font-semibold">How long is service?</summary>
+            <p data-field="answer" class="mt-2 text-sm text-gray-600">About 90 minutes.</p>
+          </details>
+          </div>
+        </div>
+        <!-- Plan a Visit -->
+        <form id="plan-a-visit" data-form="visit" class="card p-6 space-y-4" novalidate>
+          <h3 class="font-bold text-lg">Plan a Visit</h3>
+          <p class="text-sm text-gray-600">Let us know you are coming and we will be ready to welcome you.</p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block text-sm font-medium">Full name
+              <input name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="120" class="mt-1 w-full border rounded px-3 py-2"></label>
+            <label class="block text-sm font-medium">Email
+              <input name="email" type="email" autocomplete="email" required maxlength="200" class="mt-1 w-full border rounded px-3 py-2"></label>
+            <label class="block text-sm font-medium">Phone (optional)
+              <input name="phone" type="tel" autocomplete="tel" maxlength="40" class="mt-1 w-full border rounded px-3 py-2"></label>
+            <label class="block text-sm font-medium">When would you like to visit?
+              <input name="visit_date" type="date" class="mt-1 w-full border rounded px-3 py-2"></label>
+            <label class="block text-sm font-medium">How many people are coming?
+              <input name="guests" type="number" min="1" max="100" value="1" required class="mt-1 w-full border rounded px-3 py-2"></label>
+          </div>
+          <label class="block text-sm font-medium">Any questions? (optional)
+            <textarea name="questions" rows="3" maxlength="2000" class="mt-1 w-full border rounded px-3 py-2"></textarea></label>
+          <label class="flex items-start gap-2 text-sm text-gray-700"><input name="consent" type="checkbox" required class="mt-1">
+            <span>I agree that the church may contact me about my visit. See the <a class="underline" href="/privacy.html">privacy notice</a>.</span></label>
+          <button class="btn-primary" type="submit"><span>Plan my visit</span></button>
+          <p data-form-status role="status" class="text-sm"></p>
+        </form>
+        <!-- Prayer Request Form -->
+        <form id="prayerForm" data-form="prayer" class="card p-6 space-y-4" novalidate>
+          <h3 class="font-bold text-lg">Prayer Request</h3>
+          <div>
+            <label for="name" class="block text-sm font-medium">Name</label>
+            <input id="name" name="full_name" autocomplete="name" type="text" required minlength="2" class="mt-1 w-full border rounded px-3 py-2" placeholder="Your name">
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium">Email</label>
+            <input id="email" name="email" type="email" required class="mt-1 w-full border rounded px-3 py-2" placeholder="you@example.com">
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium">Request</label>
+            <textarea id="message" name="message" required minlength="10" rows="4" class="mt-1 w-full border rounded px-3 py-2" placeholder="How can we pray for you?"></textarea>
+          </div>
+          <button class="btn-primary w-full" type="submit"><span>Send Request</span></button>
+          <p class="text-xs text-gray-500">Your request is read only by the church’s ministry team. See the <a class="underline" href="/privacy.html">privacy notice</a>.</p>
+          <p data-form-status role="status" class="text-sm"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIBLE QUEST (Guest-Friendly Game) -->
+  <section id="bible-quest" data-cms="bible_quest" class="bg-gray-50">
+    <div class="container mx-auto px-4 py-16">
+      <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+        <div class="lg:col-span-2 card p-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="bg-[color:var(--color-primary)] text-white p-3 rounded-full">
+              <i class="fa-solid fa-gamepad"></i>
+            </div>
+            <h2 data-field="heading" class="text-2xl md:text-3xl font-extrabold text-[color:var(--color-primary)]">
+              Bible Quest — Play & Learn
+            </h2>
+          </div>
+          <p data-field="text" class="text-gray-700 mt-1">
+            A quick, fun way to explore Scripture and our core beliefs. Great for guests, families, and youth—no sign-in required.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/bible_quest_expanded_v2.html" class="btn btn-primary inline-flex items-center gap-2">
+              <i class="fa-solid fa-play"></i>
+              <span>Play Now</span>
+            </a>
+            <a href="/bible_quest_expanded_v2.html#how-to-play" class="btn btn-outline">
+              How it works
+            </a>
+          </div>
+        </div>
+
+        <div class="card p-0 overflow-hidden">
+          <a href="/bible_quest_expanded_v2.html" class="block group h-full">
+            <div class="relative h-56 md:h-full w-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+              <div class="text-center px-6">
+                <div class="text-5xl md:text-6xl mb-3">🧠</div>
+                <div class="font-bold text-lg md:text-xl text-gray-800">Quick Bible Trivia</div>
+                <div class="text-gray-600 text-sm md:text-base">Tap to start &mdash; no sign-in</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- RESOURCES -->
+  <section id="resources" class="bg-gray-50">
+    <div class="container mx-auto px-4 py-16">
+      <h2 class="text-3xl font-extrabold text-[color:var(--color-primary)] mb-6">Resources</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card p-6 space-y-4">
+          <h3 class="font-bold">Devotionals</h3>
+          <ul class="list-disc list-inside text-gray-700">
+            <li><a class="text-[color:var(--color-primary)] hover:text-[color:var(--color-secondary)]" href="#" id="openModal-plan">30-Day Gospel Reading Plan (PDF)</a></li>
+            <li><a class="text-[color:var(--color-primary)] hover:text-[color:var(--color-secondary)]" href="#" id="openModal-prayer">Prayer Guide for Families</a></li>
+            <li><a class="text-[color:var(--color-primary)] hover:text-[color:var(--color-secondary)]" href="#" id="openModal-basics">New Believer Basics</a></li>
+          </ul>
+        </div>
+        <div class="card p-6 space-y-4">
+          <h3 class="font-bold">Study Materials</h3>
+          <ul class="list-disc list-inside text-gray-700">
+            <li><a class="text-[color:var(--color-primary)] hover:text-[color:var(--color-secondary)]" href="#" id="openModal-study">How to Study the Bible</a></li>
+            <li><a class="text-[color:var(--color-primary)] hover:text-[color:var(--color-secondary)]" href="#" id="openModal-path">Discipleship Pathway</a></li>
+            <li><a class="text-[color:var(--color-primary)] hover:text-[color:var(--color-secondary)]" href="#" id="openModal-faith">Our Declaration of Faith</a></li>
+          </ul>
+        </div>
+      </div>
+      <div data-cms="published_resources" data-hide-empty="items" class="card p-6 mt-6" hidden>
+        <h3 class="font-bold mb-4">Downloads &amp; Links</h3>
+        <ul class="list-disc list-inside text-gray-700" data-list="items">
+          <li><a data-field="label" data-href="url" class="text-[color:var(--color-primary)] hover:text-[color:var(--color-secondary)] underline" href="#"></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVING -->
+  <section id="giving" data-cms="giving" class="bg-gray-50" aria-labelledby="giving-heading">
+    <div class="container mx-auto px-4 py-16">
+      <h2 id="giving-heading" class="text-3xl font-extrabold text-[color:var(--color-primary)] mb-4">Online Giving</h2>
+      <p data-field="intro" class="mb-6 text-slate-700">Choose how you’d like to give to Crossfire Worship Center.</p>
+      <div class="grid md:grid-cols-2 gap-4 items-start">
+        <article class="bg-white rounded-xl border border-slate-200 p-5">
+          <h3 class="font-semibold text-[color:var(--color-primary)] mb-3">Tithes and Offerings</h3>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://www.givelify.com/donate/crossfire-worship-center-bowie-md-2j7wy5MTUyNjA4Nw==/donation/amount" data-href="givelify_url" class="btn-primary">Give with Givelify</a>
+            <a href="https://www.paypal.com/donate/?hosted_button_id=ND7VQSAEG9SZE" data-href="paypal_url" class="btn-outline">Give with PayPal</a>
+          </div>
+        </article>
+        <div class="grid gap-4">
+        <details class="bg-white rounded-xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-semibold text-[color:var(--color-primary)]">Missions via Zelle</summary>
+          <p class="mt-3 text-slate-700">Open Zelle through your bank or credit union. Send to
+            <strong data-field="zelle" class="break-all">crossfireworshipcenter@gmail.com</strong> and enter
+            <strong>Missions</strong> in the memo. Review the recipient and amount before sending.</p>
+        </details>
+        <details class="bg-white rounded-xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-semibold text-[color:var(--color-primary)]">Building Fund via Zelle</summary>
+          <p class="mt-3 text-slate-700">Open Zelle through your bank or credit union. Send to
+            <strong data-field="zelle" class="break-all">crossfireworshipcenter@gmail.com</strong> and enter
+            <strong>Building Fund</strong> in the memo. Review the recipient and amount before sending.</p>
+        </details>
+        </div>
+      </div>
+      <a href="/donate.integrated.html" class="mt-6 inline-block font-semibold text-blue-800 underline">View the church’s giving page</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white">
+    <div class="container mx-auto px-4 py-12 grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-xl font-bold mb-3">Crossfire Worship Center</h3>
+        <p class="text-sm text-gray-300">A Bible-based Pentecostal church where you can grow in faith and community.</p>
+      </div>
+      <div>
+        <h4 class="font-bold mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-gray-300">
+          <li><a class="hover:text-yellow-400" href="#sermons">Sermons</a></li>
+          <li><a class="hover:text-yellow-400" href="#events">Events</a></li>
+          <li><a class="hover:text-yellow-400" href="#plan-a-visit">Plan a Visit</a></li>
+          <li><a class="hover:text-yellow-400" href="/join.html">Join Our Church</a></li>
+          <li><a class="hover:text-yellow-400" href="/privacy.html">Privacy</a></li>
+          <li><a class="hover:text-yellow-400" href="#resources">Resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-3">Ministries</h4>
+        <ul class="space-y-2 text-gray-300">
+          <li><a class="hover:underline" href="/men_ministry.html">Men</a> • <a class="hover:underline" href="/women_ministry.html">Women</a> • <a class="hover:underline" href="/youth_ministry.html">Youth</a> • <a class="hover:underline" href="/praise_and_worship.html">Worship</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-3">Stay Connected</h4>
+        <div class="flex gap-4 text-xl">
+          <a aria-label="Facebook" href="https://www.facebook.com/CrossfireWorshipCenter" data-cms="church_info" data-href="facebook" class="hover:text-yellow-400"><i class="fab fa-facebook-f"></i></a>
+          <a aria-label="YouTube" href="https://www.youtube.com/@crossfireworshipcentercwc6729" class="hover:text-yellow-400"><i class="fab fa-youtube"></i></a>
+        </div>
+        <a href="#giving" class="btn-primary mt-4 inline-flex"><span>Give Online</span></a>
+      </div>
+    </div>
+    <div class="border-t border-gray-700 text-center py-4 text-gray-400 text-sm">&copy; <span data-year>2026</span> Crossfire Worship Center. All rights reserved.</div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="toTop" class="fixed bottom-6 right-6 bg-[color:var(--color-primary)] text-white p-3 rounded-full shadow-lg hidden"><i class="fa-solid fa-arrow-up"></i></button>
+
+
+  <script>
+    // ===== Config: fill these to enable YouTube features =====
+    const YT_API_KEY = "AIzaSyDK1zbZfaV-2kt2U54iyyBAgPeZbbOurK4";
+    const YT_CHANNEL_ID = "UCXt7qF2r6F82FDbQRCdZOpw";
+
+    // ===== Header scroll & Back-to-top =====
+    const header = document.getElementById('siteHeader');
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) header.classList.add('nav-scrolled'); else header.classList.remove('nav-scrolled');
+      if (window.scrollY > 350) { toTop.classList.remove('hidden'); } else { toTop.classList.add('hidden'); }
+    });
+    toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // ===== Mobile menu =====
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    function setMobileMenuOpen(open) {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      mobileNav.hidden = !open;
+    }
+
+    menuBtn.addEventListener('click', () => setMobileMenuOpen(mobileNav.hidden));
+    mobileNav.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+
+    mobileNav.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+
+    // ===== About dropdown =====
+    const aboutMenu = document.getElementById('aboutMenu');
+    const aboutBtn = aboutMenu.querySelector('button');
+    let closeTO;
+    function openMenu(){ aboutMenu.classList.add('open'); aboutBtn.setAttribute('aria-expanded','true'); }
+    function closeMenu(){ aboutMenu.classList.remove('open'); aboutBtn.setAttribute('aria-expanded','false'); }
+    aboutBtn.addEventListener('click', (e)=>{ e.preventDefault(); aboutMenu.classList.toggle('open'); aboutBtn.setAttribute('aria-expanded', aboutMenu.classList.contains('open')); });
+    aboutMenu.addEventListener('mouseenter', ()=>{ clearTimeout(closeTO); openMenu(); });
+    aboutMenu.addEventListener('mouseleave', ()=>{ closeTO = setTimeout(closeMenu, 160); });
+    aboutBtn.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(); });
+
+    // ===== Search (client-side) =====
+    function runSearch(term) {
+      term = term.trim().toLowerCase();
+      if (!term) return;
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      const found = sections.find(sec => (sec.id.toLowerCase().includes(term)) || (sec.textContent.toLowerCase().includes(term)));
+      if (found) found.scrollIntoView({ behavior: 'smooth' });
+    }
+    document.getElementById('siteSearch').addEventListener('submit', (e)=>{ e.preventDefault(); runSearch(document.getElementById('q').value); });
+    document.getElementById('siteSearchMobile').addEventListener('submit', (e)=>{ e.preventDefault(); runSearch(document.getElementById('qMobile').value); });
+
+    // ===== LIVE (YouTube) =====
+    const liveNav = document.getElementById('liveNav');
+    const liveNavMobile = document.getElementById('liveNavMobile');
+    const liveDot = document.getElementById('liveDot');
+    const liveSection = document.createElement('section'); // lazy create to keep DOM light
+    liveSection.id = 'live';
+    liveSection.className = 'bg-white hidden';
+    liveSection.innerHTML = `
+      <div class="container mx-auto px-4 py-16">
+        <div class="flex items-center gap-3 mb-4">
+          <span id="liveDotSection" class="live-dot"></span>
+          <h2 class="text-3xl font-extrabold text-[color:var(--color-primary)]">Live Stream</h2>
+        </div>
+        <div class="card overflow-hidden">
+          <div class="aspect-video">
+            <iframe id="liveFrame" class="w-full h-full" title="Live Service" loading="lazy" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(liveSection);
+
+    async function checkLive() {
+      if (!YT_API_KEY || !YT_CHANNEL_ID) {
+        liveNav?.classList.add('hidden'); liveNavMobile?.classList.add('hidden'); liveSection?.classList.add('hidden'); return;
+      }
+      try {
+        const url = new URL('https://www.googleapis.com/youtube/v3/search');
+        url.searchParams.set('part','snippet');
+        url.searchParams.set('channelId', YT_CHANNEL_ID);
+        url.searchParams.set('eventType','live');
+        url.searchParams.set('type','video');
+        url.searchParams.set('maxResults','1');
+        url.searchParams.set('key', YT_API_KEY);
+        const res = await fetch(url.toString());
+        const data = await res.json();
+        const isLive = Array.isArray(data.items) && data.items.length > 0;
+        const liveDotSection = document.getElementById('liveDotSection');
+        const liveFrame = document.getElementById('liveFrame');
+        if (isLive) {
+          const videoId = data.items[0].id.videoId;
+          liveNav?.classList.remove('hidden'); liveNavMobile?.classList.remove('hidden'); liveSection?.classList.remove('hidden');
+          liveDot?.classList.add('live-on'); liveDotSection?.classList.add('live-on');
+          liveFrame.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=0";
+        } else {
+          liveNav?.classList.add('hidden'); liveNavMobile?.classList.add('hidden'); liveSection?.classList.add('hidden');
+          liveDot?.classList.remove('live-on'); liveDotSection?.classList?.remove('live-on');
+          liveFrame?.removeAttribute('src');
+        }
+      } catch(e) {
+        liveNav?.classList.add('hidden'); liveNavMobile?.classList.add('hidden'); liveSection?.classList.add('hidden');
+      }
+    }
+    checkLive(); setInterval(checkLive, 120000);
+
+    const esc = (t) => { const d = document.createElement("textarea"); d.innerHTML = t; return d.value.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`); };
+
+    // ===== SERMONS from YouTube (all recent videos) =====
+    async function loadSermons() {
+      if (!YT_API_KEY || !YT_CHANNEL_ID) return; // keep fallback if not set
+      try {
+        const grid = document.getElementById('sermonGrid');
+        const viewAll = document.getElementById('viewAllSermons');
+        const url = new URL('https://www.googleapis.com/youtube/v3/search');
+        url.searchParams.set('part','snippet');
+        url.searchParams.set('channelId', YT_CHANNEL_ID);
+        url.searchParams.set('q',''); // Empty to get all recent
+        url.searchParams.set('order','date');
+        url.searchParams.set('type','video');
+        url.searchParams.set('maxResults','3');
+        url.searchParams.set('key', YT_API_KEY);
+
+        const res = await fetch(url.toString());
+        const data = await res.json();
+        if (!Array.isArray(data.items) || !data.items.length) return;
+
+        grid.innerHTML = '';
+        data.items.forEach(item => {
+          const id = item.id.videoId;
+          const title = item.snippet.title;
+          const date = new Date(item.snippet.publishedAt).toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'});
+          const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+          const card = document.createElement('article');
+          card.className = 'card overflow-hidden';
+          card.innerHTML = `
+            <a class="sermon-thumb" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+              <img loading="lazy" src="${thumb}" alt="${esc(title)}" width="480" height="270">
+            </a>
+            <div class="p-5">
+              <h3 class="font-bold">${esc(title)}</h3>
+              <p class="text-sm text-gray-600 mt-1">${date}</p>
+            </div>`;
+          grid.appendChild(card);
+        });
+        viewAll.classList.remove('hidden');
+      } catch(e) { console.error('Error loading sermons:', e); }
+    }
+    loadSermons();
+
+  </script>
+
+
+  <!-- Resources: Inline Modals -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black/50 z-[999] hidden"></div>
+
+  <!-- Declaration of Faith Modal -->
+  <section id="modal-faith" class="fixed inset-0 z-[1000] hidden grid place-items-center p-4">
+    <div class="max-w-2xl w-full bg-white rounded-2xl shadow-2xl ring-1 ring-black/5">
+      <header class="px-6 pt-5 pb-3 flex items-start justify-between">
+        <h3 class="text-xl font-bold text-slate-900">Our Declaration of Faith (Church of God)</h3>
+        <button aria-label="Close" data-close class="text-slate-500 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </header>
+      <div class="px-6 pb-6 text-slate-700 space-y-3">
+        <p class="text-sm">A concise summary of core beliefs we hold in common with the Church of God movement.</p>
+        <ul class="list-disc pl-5 space-y-2 text-[15px]">
+          <li><strong>The Trinity:</strong> One God—Father, Son, and Holy Spirit—eternal and co‑equal.</li>
+          <li><strong>Scripture:</strong> The Bible is God‑inspired, the final authority for faith and life.</li>
+          <li><strong>Salvation:</strong> By grace through faith in Jesus Christ, evidenced by repentance and a new life.</li>
+          <li><strong>Sanctification:</strong> The Spirit sets believers apart for holy living and service.</li>
+          <li><strong>Ordinances:</strong> Water baptism and the Lord’s Supper as Christ commanded.</li>
+          <li><strong>Spirit‑Empowered Life:</strong> The Holy Spirit equips the church with gifts for ministry.</li>
+          <li><strong>Second Coming:</strong> Jesus will return; we live in hope and readiness.</li>
+        </ul>
+        <p class="text-sm text-slate-500">For the full statement, see our <a href="/declaration_of_faith.html" data-page-link="declaration-of-faith" class="text-blue-700 hover:underline">complete Declaration of Faith</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Study the Bible Modal -->
+  <section id="modal-study" class="fixed inset-0 z-[1000] hidden grid place-items-center p-4">
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-2xl ring-1 ring-black/5">
+      <header class="px-6 pt-5 pb-3 flex items-start justify-between">
+        <h3 class="text-xl font-bold text-slate-900">How to Study the Bible</h3>
+        <button aria-label="Close" data-close class="text-slate-500 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </header>
+      <div class="px-6 pb-6 text-slate-700 space-y-2 text-[15px]">
+        <ol class="list-decimal pl-5 space-y-1">
+          <li><strong>Pray:</strong> Ask the Spirit for understanding (Psalm 119:18).</li>
+          <li><strong>Observe:</strong> Who, what, when, where—read in context.</li>
+          <li><strong>Interpret:</strong> Compare Scripture with Scripture; note key words.</li>
+          <li><strong>Apply:</strong> What truth to believe, sin to confess, step to take.</li>
+          <li><strong>Share:</strong> Discuss with others; teach what you learn.</li>
+        </ol>
+        <p class="text-sm text-slate-500">Tip: Start with a gospel and a psalm each day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discipleship Pathway Modal -->
+  <section id="modal-path" class="fixed inset-0 z-[1000] hidden grid place-items-center p-4">
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-2xl ring-1 ring-black/5">
+      <header class="px-6 pt-5 pb-3 flex items-start justify-between">
+        <h3 class="text-xl font-bold text-slate-900">Discipleship Pathway</h3>
+        <button aria-label="Close" data-close class="text-slate-500 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </header>
+      <div class="px-6 pb-6 text-slate-700 space-y-2 text-[15px]">
+        <ol class="list-decimal pl-5 space-y-1">
+          <li><strong>Know God:</strong> Commit to Christ; be baptized.</li>
+          <li><strong>Grow Daily:</strong> Prayer, Scripture, community group.</li>
+          <li><strong>Serve Others:</strong> Use your gifts in a ministry team.</li>
+          <li><strong>Go &amp; Tell:</strong> Live on mission at home, work, and beyond.</li>
+        </ol>
+        <p class="text-sm text-slate-500">Ready to take a step? Visit our <a href="#ministries" class="text-blue-700 hover:underline">ministries</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devotionals: Plan -->
+  <section id="modal-plan" class="fixed inset-0 z-[1000] hidden grid place-items-center p-4">
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-2xl ring-1 ring-black/5">
+      <header class="px-6 pt-5 pb-3 flex items-start justify-between">
+        <h3 class="text-xl font-bold text-slate-900">30‑Day Gospel Reading Plan</h3>
+        <button aria-label="Close" data-close class="text-slate-500 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </header>
+      <div class="px-6 pb-6 text-slate-700 space-y-2 text-[15px]">
+        <p>Read through Matthew, Mark, Luke, and John in 30 days.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Day 1–7: Gospel of <strong>Matthew</strong></li>
+          <li>Day 8–14: Gospel of <strong>Mark</strong></li>
+          <li>Day 15–22: Gospel of <strong>Luke</strong></li>
+          <li>Day 23–30: Gospel of <strong>John</strong></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devotionals: Prayer Guide -->
+  <section id="modal-prayer" class="fixed inset-0 z-[1000] hidden grid place-items-center p-4">
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-2xl ring-1 ring-black/5">
+      <header class="px-6 pt-5 pb-3 flex items-start justify-between">
+        <h3 class="text-xl font-bold text-slate-900">Prayer Guide for Families</h3>
+        <button aria-label="Close" data-close class="text-slate-500 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </header>
+      <div class="px-6 pb-6 text-slate-700 space-y-2 text-[15px]">
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Sunday:</strong> Worship &amp; surrender</li>
+          <li><strong>Monday:</strong> Work &amp; school</li>
+          <li><strong>Tuesday:</strong> Health &amp; protection</li>
+          <li><strong>Wednesday:</strong> Friends &amp; neighbors</li>
+          <li><strong>Thursday:</strong> Mission &amp; generosity</li>
+          <li><strong>Friday:</strong> Forgiveness &amp; unity</li>
+          <li><strong>Saturday:</strong> Rest &amp; gratitude</li>
+        </ul>
+        <p class="text-sm text-slate-500">Try reading a psalm aloud together each day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devotionals: New Believer Basics -->
+  <section id="modal-basics" class="fixed inset-0 z-[1000] hidden grid place-items-center p-4">
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-2xl ring-1 ring-black/5">
+      <header class="px-6 pt-5 pb-3 flex items-start justify-between">
+        <h3 class="text-xl font-bold text-slate-900">New Believer Basics</h3>
+        <button aria-label="Close" data-close class="text-slate-500 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </header>
+      <div class="px-6 pb-6 text-slate-700 space-y-2 text-[15px]">
+        <ol class="list-decimal pl-5 space-y-1">
+          <li><strong>Start with Jesus:</strong> Read John; talk to God daily.</li>
+          <li><strong>Join a church:</strong> Be baptized; commit to a group.</li>
+          <li><strong>Grow habits:</strong> Bible, prayer, generosity, service.</li>
+          <li><strong>Share your story:</strong> Tell someone what Jesus did.</li>
+        </ol>
+        <p class="text-sm text-slate-500">Want to talk with a pastor? Visit the <a href="#staff" class="text-blue-700 hover:underline">Pastoral Network</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      // Map trigger -> modal
+      const map = {
+        'openModal-faith': 'modal-faith',
+        'openModal-study': 'modal-study',
+        'openModal-path':  'modal-path',
+        'openModal-plan':  'modal-plan',
+        'openModal-prayer':'modal-prayer',
+        'openModal-basics':'modal-basics'
+      };
+      const overlay = document.getElementById('modalOverlay');
+      function open(id){
+        document.getElementById(id)?.classList.remove('hidden');
+        overlay?.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeAll(){
+        Object.values(map).forEach(mid => document.getElementById(mid)?.classList.add('hidden'));
+        overlay?.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      Object.entries(map).forEach(([btnId, modalId])=>{
+        const el = document.getElementById(btnId);
+        if(el){ el.addEventListener('click', (e)=>{ e.preventDefault(); open(modalId); }); }
+      });
+      document.addEventListener('click', (e)=>{
+        if (e.target.matches('#modalOverlay,[data-close]')) closeAll();
+      });
+      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeAll(); });
+    })();
+  </script>
+
+
+
+
+<script>
+(function(){
+  function showUC(e){
+    e.preventDefault();
+    const dlg = document.getElementById('ucModal');
+    if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+  }
+  // Attach to all header/footer "Members" links
+  const links = Array.from(document.querySelectorAll('a[href*="Members"], a[href*="members"]'));
+  links.forEach(a => {
+    // keep original href but intercept
+    a.addEventListener('click', showUC);
+  });
+})();
+</script>
+
+
+
+<script id="about-navigation-handler">
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('#aboutMenu a[data-page-link], #mobileNav a[data-page-link]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.location.assign(link.href);
+      });
+    });
+  });
+</script>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

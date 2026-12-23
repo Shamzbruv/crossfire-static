@@ -1,0 +1,41 @@
+project_id = "crossfire"
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+enabled = false
+
+[local_smtp]
+enabled = false
+
+[analytics]
+enabled = false
+
+[realtime]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+# Accounts are only ever created through an invitation.
+enable_signup = false
+jwt_expiry = 3600
+minimum_password_length = 10
+
+[auth.email]
+enabled = true
+enable_confirmations = false
+
+[storage]
+file_size_limit = "15MiB"
+
+[functions.staff-accounts]
+# Called by the Railway server with its own key; the function checks it itself.
+verify_jwt = false

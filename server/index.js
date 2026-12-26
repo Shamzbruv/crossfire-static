@@ -46,7 +46,7 @@ const moved = {
   '/about': '/get_to_know_us.html', '/about-2': '/get_to_know_us.html', '/about.html': '/get_to_know_us.html', '/donate': '/donate.integrated.html', '/support': '/donate.integrated.html',
   '/contact': '/contact.html', '/contact-us': '/contact.html', '/gallery': '/gallery.html', '/gallery-2': '/gallery.html', '/declaration-of-faith': '/declaration_of_faith.html',
   '/ministries': '/men_ministry.html', '/mens-ministry': '/men_ministry.html', '/womens-ministry': '/women_ministry.html', '/youth-ministry-2': '/youth_ministry.html', '/youth-ministry': '/youth_ministry.html', '/praise-and-worship': '/praise_and_worship.html',
-  '/welcome': '/', '/index.html': '/', '/join': '/join.html', '/privacy': '/privacy.html', '/members/members.html': '/members.html', '/members/members_dashboard.html': '/members_dashboard.html',
+  '/welcome': '/', '/index.html': '/', '/join': '/join.html', '/privacy': '/privacy.html',
   '/wp-content/uploads/2023/04/church-of-god-logo-58x63.png': '/images/logo.png', '/wp-content/uploads/2023/04/img_5574.jpeg': '/images/church-sanctuary.webp', '/wp-content/uploads/2023/04/ad0a1241-2.jpg': '/images/pastors-taylor.webp',
 };
 app.get('/robots.txt', (_req, res) => res.type('text').send('User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: https://crossfireworshipcenter.org/sitemap.xml\n'));
@@ -54,7 +54,8 @@ app.get('/sitemap.xml', (_req, res) => res.type('xml').send(`<?xml version="1.0"
 
 app.get(/^\/.*$/, async (req, res, next) => {
   const path = req.path.length > 1 ? req.path.replace(/\/+$/, '') || '/' : '/';
-  const target = moved[path.toLowerCase()];
+  // The unfinished members area was removed. Its addresses lead home.
+  const target = moved[path.toLowerCase()] || (/^\/members([/_.].*)?$/i.test(path) ? '/' : undefined);
   if (target) return res.redirect(301, target + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''));
   const file = path === '/' ? '/index.html' : path;
   if (!hasPage(file)) return next();

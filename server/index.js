@@ -19,6 +19,8 @@ app.use((req, res, next) => {
   if (config.production) res.set('Strict-Transport-Security', 'max-age=31536000');
   // Only the church's own domain should appear in search results.
   if (!config.canonicalHosts.includes(req.hostname)) res.set('X-Robots-Tag', 'noindex');
+  // One official address. Temporary, so it can be changed without browsers remembering it.
+  if (req.hostname === 'crossfireworshipcenter.org' && ['GET', 'HEAD'].includes(req.method)) return res.redirect(307, `https://www.crossfireworshipcenter.org${req.originalUrl}`);
   next();
 });
 app.get('/health', (_req, res) => res.json({ ok: true, database: config.configured }));
@@ -49,8 +51,8 @@ const moved = {
   '/welcome': '/', '/index.html': '/', '/join': '/join.html', '/privacy': '/privacy.html',
   '/wp-content/uploads/2023/04/church-of-god-logo-58x63.png': '/images/logo.png', '/wp-content/uploads/2023/04/img_5574.jpeg': '/images/church-sanctuary.webp', '/wp-content/uploads/2023/04/ad0a1241-2.jpg': '/images/pastors-taylor.webp',
 };
-app.get('/robots.txt', (_req, res) => res.type('text').send('User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: https://crossfireworshipcenter.org/sitemap.xml\n'));
-app.get('/sitemap.xml', (_req, res) => res.type('xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'get_to_know_us.html', 'declaration_of_faith.html', 'men_ministry.html', 'women_ministry.html', 'youth_ministry.html', 'praise_and_worship.html', 'gallery.html', 'contact.html', 'join.html', 'donate.integrated.html', 'bible_quest_expanded_v2.html', 'privacy.html'].map((p) => `<url><loc>https://crossfireworshipcenter.org/${p}</loc></url>`).join('')}</urlset>`));
+app.get('/robots.txt', (_req, res) => res.type('text').send('User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: https://www.crossfireworshipcenter.org/sitemap.xml\n'));
+app.get('/sitemap.xml', (_req, res) => res.type('xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'get_to_know_us.html', 'declaration_of_faith.html', 'men_ministry.html', 'women_ministry.html', 'youth_ministry.html', 'praise_and_worship.html', 'gallery.html', 'contact.html', 'join.html', 'donate.integrated.html', 'bible_quest_expanded_v2.html', 'privacy.html'].map((p) => `<url><loc>https://www.crossfireworshipcenter.org/${p}</loc></url>`).join('')}</urlset>`));
 
 app.get(/^\/.*$/, async (req, res, next) => {
   const path = req.path.length > 1 ? req.path.replace(/\/+$/, '') || '/' : '/';

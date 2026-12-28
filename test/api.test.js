@@ -226,3 +226,11 @@ test('old addresses still lead somewhere, and private files are not served', asy
   for (const p of ['/', '/contact.html', '/gallery.html', '/declaration_of_faith.html', '/get_to_know_us.html', '/donate.integrated.html', '/men_ministry.html', '/women_ministry.html', '/youth_ministry.html', '/praise_and_worship.html', '/bible_quest_expanded_v2.html', '/join.html', '/privacy.html', '/layout.css', '/robots.txt', '/sitemap.xml', '/admin', '/health']) assert.equal((await b.get(p)).status, 200, p);
   for (const p of ['/nope', '/package.json', '/server/index.js', '/.env', '/wp-login.php', '/..%2fpackage.json']) assert.equal((await b.get(p)).status, 404, p);
 });
+
+test('the bare domain leads to www with the path kept, and www does not redirect', async () => {
+  const { request } = await import('node:http');
+  const visit = (host, path) => new Promise((done, fail) => { const r = request(base + path, { headers: { host } }, (res) => { res.resume(); done(res); }); r.on('error', fail); r.end(); });
+  const bare = await visit('crossfireworshipcenter.org', '/contact.html?a=1'); assert.equal(bare.statusCode, 307); assert.equal(bare.headers.location, 'https://www.crossfireworshipcenter.org/contact.html?a=1');
+  assert.equal((await visit('crossfireworshipcenter.org', '//evil.example/x')).headers.location, 'https://www.crossfireworshipcenter.org//evil.example/x');
+  const www = await visit('www.crossfireworshipcenter.org', '/'); assert.equal(www.statusCode, 200); assert.equal(www.headers['x-robots-tag'], undefined);
+});

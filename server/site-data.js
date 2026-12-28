@@ -93,7 +93,7 @@ async function seedFor() {
 const eventsJsonLd = (events) => ({ '@context': 'https://schema.org', '@graph': events.slice(0, 10).map((e) => ({
   '@type': 'Event', name: e.title, startDate: e.start, ...(e.end ? { endDate: e.end } : {}), ...(e.description ? { description: e.description } : {}),
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: `https://schema.org/Event${e.cancelled ? 'Cancelled' : 'Scheduled'}`,
-  ...(e.poster ? { image: new URL(e.poster.url, 'https://crossfireworshipcenter.org').href } : {}),
+  ...(e.poster ? { image: new URL(e.poster.url, 'https://www.crossfireworshipcenter.org').href } : {}),
   location: { '@type': 'Place', name: e.location || 'Crossfire Worship Center', address: '13010 8th Street, Bowie, MD 20720' } })) });
 
 /** `drafts` (section key → content) is given only for a signed-in editor's preview. */

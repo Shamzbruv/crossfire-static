@@ -380,7 +380,7 @@ const templates = express.Router(); adminRoutes.use('/templates', allow('communi
 const templateFields = z.object({ subject: need('A subject', 200), heading: need('A heading', 200), body: need('A message', 5000), button_label: text(60) });
 const sample = { name: 'Mary Johnson', inviter: 'Bishop Taylor', role: 'Content Editor', visit_date: ' on Sunday, January 3', guests: 2, kind: 'message', event: 'Sunday Worship Service', when: 'on Sunday, January 3 at 10:45 AM', location: ' at 13010 8th Street, Bowie', title: 'Call Mary Johnson' };
 templates.get('/', async (req, res) => res.json(await must(req.staff.db.from('email_templates').select('*').order('label'))));
-templates.post('/preview', async (req, res) => { const t = parse(templateFields, req.body); res.json(renderEmail(t, sample, 'https://crossfireworshipcenter.org/')); });
+templates.post('/preview', async (req, res) => { const t = parse(templateFields, req.body); res.json(renderEmail(t, sample, 'https://www.crossfireworshipcenter.org/')); });
 templates.patch('/:key', async (req, res) => {
   const r = await must(req.staff.db.from('email_templates').update(parse(templateFields, req.body)).eq('key', String(req.params.key)).select('key'));
   if (!r.length) throw httpError(404, 'That template was not found.');

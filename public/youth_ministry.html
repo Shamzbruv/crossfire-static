@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youth Ministry — Crossfire Worship Center</title>
+  <link href="/images/logo.png" rel="icon" type="image/png"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --color-primary:#173262; --color-secondary:#d09a2a; --transition: all .24s ease; }
+    html, body { font-family: 'Inter', sans-serif; }
+    .container { max-width: 1120px; }
+    .card { border-radius:1rem; box-shadow:0 10px 20px rgba(0,0,0,.06); background:white; }
+  
+/* --- Mobile polish additions (applied site‑wide) --- */
+@media (max-width: 640px){
+  .mobile-pad { padding-left: 1rem; padding-right: 1rem; }
+  .hero-tight { min-height: 64vh; }
+  .mobile-leading { line-height: 1.35; }
+  .mobile-tap a, .mobile-tap button { min-height: 44px; display:inline-flex; align-items:center; }
+}
+/* Make modal content scrollable on small screens when present */
+.modal-card { max-height: min(88vh, 720px); overflow: auto; }
+
+</style>
+</head>
+<body class="bg-gray-50">
+  <!-- Simple header -->
+  <header class="bg-white border-b">
+    <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/index.html" class="flex items-center gap-3">
+        <img src="/images/logo.png" alt="logo" class="h-8 w-auto">
+        <span class="font-extrabold text-[color:var(--color-primary)]">Crossfire Worship Center</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-[color:var(--color-primary)] font-semibold">
+        <a href="/index.html#ministries" class="hover:text-[color:var(--color-secondary)]">All Ministries</a>
+        <a href="/index.html#events" class="hover:text-[color:var(--color-secondary)]">Events</a>
+        <a href="/index.html#sermons" class="hover:text-[color:var(--color-secondary)]">Sermons</a>
+        <a href="/index.html#giving" class="px-4 py-2 rounded-full bg-[color:var(--color-secondary)] text-white">Give</a>
+      </nav>
+    </div>
+  </header>
+<!-- Ministry Tabs -->
+    <nav class="container mx-auto px-4 mt-4">
+      <div class="flex flex-wrap gap-x-2 gap-y-2 text-sm md:text-base border-b border-gray-200">
+        <a href="/men_ministry.html" class="px-4 py-3 -mb-px border-b-2 transition border-transparent text-gray-600 hover:text-[color:var(--color-secondary)] hover:border-[color:var(--color-secondary)]">Men's Ministry</a><a href="/women_ministry.html" class="px-4 py-3 -mb-px border-b-2 transition border-transparent text-gray-600 hover:text-[color:var(--color-secondary)] hover:border-[color:var(--color-secondary)]">Women's Ministry</a><a href="/youth_ministry.html" class="px-4 py-3 -mb-px border-b-2 transition border-[color:var(--color-secondary)] text-[color:var(--color-secondary)] font-semibold" aria-current="page">Youth Ministry</a>
+      </div>
+    </nav>
+
+
+    <!-- Hero -->
+  <section class="bg-white">
+    <div class="container mx-auto px-4 py-10">
+      <h1 id="m-title" class="text-4xl font-extrabold text-[color:var(--color-primary)] mb-1">Youth Ministry</h1>
+    <div class="mobile-pad mt-3">
+      <a href="/index.html#ministries" class="inline-flex items-center gap-2 text-[color:var(--color-primary)] font-semibold hover:underline">
+        <span>&larr;</span><span>Back to Ministries</span>
+      </a>
+    </div>
+      <p id="m-tagline" class="text-gray-600">Following Jesus, together.</p>
+    </div>
+  </section>
+
+  <section class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8 grid lg:grid-cols-3 gap-6 items-start">
+      <!-- Left column -->
+      <div class="lg:col-span-2 space-y-6">
+        <article class="card p-6">
+          <h2 class="font-bold text-lg mb-2">About</h2>
+          <p id="m-desc" class="text-gray-700">Games, small groups, and Bible teaching for middle & high school students.</p>
+        </article>
+
+        <article class="card p-6">
+          <h2 class="font-bold text-lg mb-2">Announcements</h2>
+          <ul id="m-ann" class="space-y-1 text-gray-700"></ul>
+        </article>
+
+        <article class="card p-6">
+          <h2 class="font-bold text-lg mb-2">Gallery</h2>
+          <div id="m-gallery" class="grid sm:grid-cols-2 gap-3"></div>
+        </article>
+      </div>
+
+      <!-- Right column -->
+      <aside class="space-y-6">
+        <article class="card p-6">
+          <h2 class="font-bold text-lg mb-2">Leaders</h2>
+          <div id="m-leaders" class="grid grid-cols-1 gap-4"></div>
+        </article>
+        <article class="card p-6">
+          <h2 class="font-bold text-lg mb-2">Meeting Times</h2>
+          <ul id="m-schedules" class="space-y-3"></ul>
+        </article>
+        <article class="card p-6">
+          <h2 class="font-bold text-lg mb-2">Resources</h2>
+          <ul id="m-res" class="space-y-2"></ul>
+        </article>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-white">
+    <div class="container mx-auto px-4 py-6 text-sm text-center text-gray-300">&copy; 2025 Crossfire Worship Center</div>
+  </footer>
+
+  <!-- Embedded content JSON -->
+  <script type="application/json" id="ministry-data" data-cms="youth_ministry" data-json>{"slug": "youth_ministry", "title": "Youth Ministry", "tagline": "Following Jesus, together.", "description": "Games, small groups, and Bible teaching for middle & high school students.", "leaders": [{"name": "Rev. Lisa Service", "role": "Leader", "photo": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%3E%0A%20%20%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23e5e7eb%27/%3E%0A%20%20%3Ccircle%20cx%3D%27120%27%20cy%3D%2790%27%20r%3D%2750%27%20fill%3D%27%239ca3af%27/%3E%0A%20%20%3Crect%20x%3D%2760%27%20y%3D%27160%27%20width%3D%27120%27%20height%3D%2740%27%20rx%3D%2720%27%20fill%3D%27%239ca3af%27/%3E%0A%3C/svg%3E"}], "schedules": [{"label": "Youth Night", "when": "Fridays, 6:30–8:30 PM", "where": "Gym"}], "resources": [{"label": "Parent Newsletter", "url": "#"}], "announcements": ["Youth Camp details coming soon."], "gallery": ["https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1200&auto=format&fit=crop"]}</script>
+
+  <!-- Inline JS renderer/editor -->
+  <script>
+    function getData(){
+      try {
+        return JSON.parse(document.getElementById('ministry-data').textContent);
+      } catch(e) {
+        return {title:"Ministry", tagline:"", description:"", leaders:[], schedules:[], resources:[], announcements:[], gallery:[]};
+      }
+    }
+    // Content is typed by staff, so it is always escaped.
+    const e = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+    function render(data){
+      document.title = (data.title||"Ministry") + " — Crossfire Worship Center";
+      document.getElementById('m-title').textContent = data.title||"";
+      document.getElementById('m-tagline').textContent = data.tagline||"";
+      document.getElementById('m-desc').textContent = data.description||"";
+
+      const L = document.getElementById('m-leaders'); L.innerHTML="";
+      (data.leaders||[]).forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card p-6 text-center';
+        card.innerHTML = '<img loading="lazy" src="'+e(p.photo||'')+'" class="w-24 h-24 rounded-full object-cover mx-auto -mt-10 ring-4 ring-white"><h3 class="font-bold mt-3">'+e(p.name||'')+'</h3><p class="text-sm text-gray-600">'+e(p.role||'')+'</p>';
+        L.appendChild(card);
+      });
+
+      const S = document.getElementById('m-schedules'); S.innerHTML="";
+      (data.schedules||[]).forEach(s=>{
+        const li = document.createElement('li');
+        li.className = "flex items-start gap-3";
+        li.innerHTML = '<span class="px-3 py-1 rounded bg-yellow-100 text-yellow-800 text-sm">'+e(s.label||'')+'</span><div><p class="font-semibold">'+e(s.when||'')+'</p><p class="text-sm text-gray-600">'+e(s.where||'')+'</p></div>';
+        S.appendChild(li);
+      });
+
+      const A = document.getElementById('m-ann'); A.innerHTML="";
+      (data.announcements||[]).forEach(t=>{
+        const li=document.createElement('li'); li.className='list-disc list-inside'; li.textContent=t.text||t; A.appendChild(li);
+      });
+
+      const R = document.getElementById('m-res'); R.innerHTML="";
+      (data.resources||[]).forEach(r=>{
+        const li=document.createElement('li'); li.innerHTML='<a class="text-[color:var(--color-primary)] hover:text-[color:var(--color-secondary)]" href="'+e(r.url||'#')+'">'+e(r.label||'Resource')+'</a>'; R.appendChild(li);
+      });
+
+      const G = document.getElementById('m-gallery'); G.innerHTML="";
+      (data.gallery||[]).forEach(item=>{
+        const img=document.createElement('img'); img.loading='lazy'; img.src=item.photo||item; img.alt=item.alt||''; img.className='w-full h-44 object-cover rounded-lg'; G.appendChild(img);
+      });
+
+      
+    }
+
+    const data = getData(); render(data);
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Runs every test against a throwaway local Supabase.
+name: Tests
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths-ignore: ['docs/**', '*.md']
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx --yes supabase start -x studio,imgproxy,logflare,vector,realtime,mailpit,postgres-meta
+      - run: npm test

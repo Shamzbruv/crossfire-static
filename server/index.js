@@ -45,6 +45,8 @@ app.use('/admin', adminHeaders, express.static(join(root, 'admin'), { redirect: 
 
 // ---- Addresses from the old WordPress site
 const moved = {
+  // WordPress.com turns /admin on the bare domain into /wp-admin/ before forwarding it here.
+  '/wp-admin': '/admin',
   '/about': '/get_to_know_us.html', '/about-2': '/get_to_know_us.html', '/about.html': '/get_to_know_us.html', '/donate': '/donate.integrated.html', '/support': '/donate.integrated.html',
   '/contact': '/contact.html', '/contact-us': '/contact.html', '/gallery': '/gallery.html', '/gallery-2': '/gallery.html', '/declaration-of-faith': '/declaration_of_faith.html',
   '/ministries': '/men_ministry.html', '/mens-ministry': '/men_ministry.html', '/womens-ministry': '/women_ministry.html', '/youth-ministry-2': '/youth_ministry.html', '/youth-ministry': '/youth_ministry.html', '/praise-and-worship': '/praise_and_worship.html',

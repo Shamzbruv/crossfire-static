@@ -25,7 +25,7 @@ Requests are saved while email is not connected. Emails more than a day old are 
 ## 4. Move the domain
 1. Export the WordPress.com site and keep the file. Take a screenshot of the full DNS list.
 2. The official address is `https://www.crossfireworshipcenter.org`, a CNAME to Railway. `PUBLIC_URL` in Railway is set to it.
-3. WordPress.com protects the records of the bare domain, so point `crossfireworshipcenter.org` at Railway with an ALIAS record if it allows one. Otherwise set up domain forwarding there to `https://www.crossfireworshipcenter.org`: temporary, HTTPS on, paths kept. The server also sends the bare domain to `www`.
+3. WordPress.com protects the records of the bare domain, and refused an ALIAS record to Railway. Domain forwarding there to `https://www.crossfireworshipcenter.org` (temporary, HTTPS on, paths kept) has been in place since December 28, 2026. The server also sends the bare domain to `www`.
 4. **Leave every MX, TXT, SPF, DKIM and DMARC record alone.**
 5. When Railway shows a certificate, check the site, sign in, and send a form.
 6. Update the webhook address in Resend.
